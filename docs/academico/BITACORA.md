@@ -1552,3 +1552,51 @@ Resolución de incidencias reportadas en campo donde los teléfonos conectados n
 - Respaldo automático y copia fuera del equipo en el homelab: no existen.
 - Los choferes de demostración tienen la contraseña igual a su usuario; cambiarla o desactivarlos si el sitio sigue público.
 - Fase 46, revisión del kichwa y pruebas de usabilidad siguen abiertas.
+
+## 2026-11-30: revisión de preparación para producción del homelab, respaldos e IP real
+
+### Qué se hizo
+
+- Pedido del usuario: analizar el proyecto completo y decir si está listo para producción, con el despliegue del homelab (`ssh homelab`). Se revisó el repositorio (CI, compose, Caddyfile, scripts y guías) y, solo leyendo, el servidor: contenedores, cron, `~/infra/cd/deploy.sh`, `~/apps/buses/compose.yaml`, Caddyfile, `odoo.conf`, registros de Odoo, usuarios activos y tamaño de las bases. Desde fuera se probaron las rutas bloqueadas, las cabeceras, el servicio `db` de JSON-RPC y el inicio de sesión de `admin` y de los choferes de demostración.
+- Veredicto: **lista como demostración, no para producción real**. Hallazgos: `chofer3` y `chofer4` entraban con su usuario como contraseña (DEF-092, que figuraba como cerrado); los límites de intentos se compartían porque Odoo veía solo la IP de `cloudflared` (DEF-094); no había respaldo automático (DEF-095); la vuelta atrás de `deploy.sh` dejaba la base migrada (DEF-096). Además: Odoo 16 sin parches de seguridad, ningún usuario con 2FA, sin avisos ni monitor externo y `cloudflared:latest`.
+- Las dos sesiones abiertas para probar las contraseñas de `chofer3` y `chofer4` se cerraron enseguida con `/bus_tracking/driver/logout` (después `/me` respondió 401). El usuario decidió no cambiar todavía esas contraseñas.
+- Servidor (con copia previa de cada archivo, `*.bak-20261130`): el Caddyfile del homelab lee `Cf-Connecting-IP` con `client_ip_headers` y manda `X-Forwarded-For {client_ip}` a Odoo; se recargó Caddy sin cortar el servicio. Nuevo `~/apps/buses/backup.sh` (adaptación de `scripts/backup.sh` a `buses-db` y `buses-odoo`) en el cron a las 03:00. `deploy.sh` ahora respalda la base antes de actualizar el módulo y, si el despliegue falla, la restaura (primero en `buses_rollback` y luego la cambia por `buses`).
+- Repositorio: `scripts/pull-homelab-backups.ps1` (rama `chore/respaldos-homelab`) y la tarea programada de Windows «Respaldos buses homelab» (cada día a las 09:00 y al iniciar sesión). Rama `fix/retencion-respaldos-pc`: la copia del PC guarda 14 días y no 60, porque la página pública de privacidad promete que un dato borrado sigue en las copias como máximo 14 días.
+- Documentación: DEF-092 reabierto (rama `docs/reabrir-def-092-y-homelab`, con la guía del homelab al día) y, en la rama `docs/revision-produccion-30-nov`, DEF-094 a DEF-096, el ciclo 6 de PDCA, el informe final regenerado, el ROADMAP, el guion, los requisitos, la ACS, la ISO y esta entrada.
+
+### Qué se verificó
+
+| Prueba | Resultado |
+|---|---|
+| Contenedores `buses-*` y registro de Odoo | Los cuatro sanos; 0 líneas `ERROR` o `CRITICAL` en 24 h |
+| Versión desplegada | `app/` en `b10ec4b` (= `origin/main`); módulo `16.0.1.11.0` en la base y en el manifiesto |
+| CI de GitHub | Las últimas 6 corridas en verde (`main` y `develop`) |
+| `/web/database/*`, webhook y `db.list` por JSON-RPC desde fuera | 404, 404 y `AccessDenied` |
+| `admin` con contraseña `admin` | Rechazado |
+| `chofer3/chofer3` y `chofer4/chofer4` en `/bus_tracking/driver/login` | **Entran** (token emitido); sesiones revocadas |
+| IP que registra Odoo, antes del cambio (72 h) | Solo `127.0.0.1` (chequeo de salud) y `172.18.0.5` (`cloudflared`) |
+| IP que registra Odoo, después del cambio | La IP pública del visitante; con un `X-Forwarded-For` falso sigue la real; Cloudflare responde 403 a un `Cf-Connecting-IP` falso |
+| `caddy validate` del Caddyfile nuevo en un contenedor aparte | `Valid configuration` |
+| Primer respaldo y restauración en `buses_restore_test` | 5,9 MB, sumas correctas; 4067 posiciones y módulo `16.0.1.11.0`; la base de prueba se borró |
+| `restore_odoo_db` de `deploy.sh` contra `buses_selftest` | Restauró y renombró; la base de prueba se borró |
+| `deploy.sh --dry-run buses` y `bash -n` | Sin errores |
+| Tarea programada del PC | Resultado 0; bajó el respaldo y comprobó las sumas |
+| Sitio después de todos los cambios | `/web/login`, `/rutas` y `/web/health` responden 200 |
+| `qa/generar_docs.py`, `qa/generar_informe_final.py`, `flake8 qa`, `qa/traducciones.py` | Sin errores |
+
+### Problemas encontrados
+
+- DEF-092 se había cerrado el 23-nov con el script corregido, pero el script no se volvió a correr en el servidor. De ahí la regla nueva del ciclo 6: un defecto de operación se cierra cuando se comprueba en el servidor y desde fuera.
+- El Caddyfile se monta como un solo archivo: reemplazarlo con `mv` cambia el inodo y el contenedor seguiría viendo el viejo. Se escribió encima (`cat nuevo > Caddyfile`).
+- Windows PowerShell 5.1 lee como ANSI un `.ps1` UTF-8 sin BOM y los acentos rompían las cadenas; el script se guardó con BOM.
+- La primera búsqueda de `DEF-092` con `grep -r` recorrió `node_modules` y no terminó en 2 minutos; se repitió excluyéndolo.
+- `qa/generar_informe_final.py` necesita `reportlab`, que no estaba instalado; se usó un entorno virtual temporal.
+
+### Pendiente o sin confirmar
+
+- DEF-092: cambiar las contraseñas de `chofer3` y `chofer4` o archivarlos (decisión del usuario: por ahora no).
+- La vuelta atrás completa de `deploy.sh` (fallo real después de migrar) no se provocó en el sitio publicado; solo se probó la restauración.
+- Avisos de fallo y monitor externo de `/bus_tracking/health`; 2FA para el personal; fijar la versión de `cloudflared`; plan para salir de Odoo 16.
+- La copia del PC depende de que esté encendido.
+- La copia publicada en Notion (21-nov) no recoge estos cambios.
+- Fase 46, revisión del kichwa y pruebas de usabilidad siguen abiertas.
