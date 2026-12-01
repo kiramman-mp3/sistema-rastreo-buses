@@ -39,7 +39,7 @@ Fallos de la suite en vivo (3) y de la auditoría aleatoria (57), por causa. Las
 | Permisos | 1 | 1,1 % | 98,9 % |
 | Rendimiento | 1 | 1,1 % | 100,0 % |
 
-**Lectura:** con la auditoría del 2-nov la lógica y la seguridad pasan a encabezar: los defectos ya no están en la entrada de datos sino en reglas que se cumplían sólo en un lado (la vista y no el método, la tableta y no el servidor). Quedan abiertos: DEF-079, de la segunda auditoría (17-nov); de nuevo la lógica y la seguridad dominan, ahora en el despliegue y en la cola de la tableta.
+**Lectura:** con la auditoría del 2-nov la lógica y la seguridad pasan a encabezar: los defectos ya no están en la entrada de datos sino en reglas que se cumplían sólo en un lado (la vista y no el método, la tableta y no el servidor). Quedan abiertos: DEF-079, DEF-092; de nuevo la lógica y la seguridad dominan, ahora en el despliegue y en la cola de la tableta.
 
 ## 3. Problemas encontrados durante la construcción (63)
 

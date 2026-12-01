@@ -176,9 +176,9 @@ n_aud, f_aud = A['total'], A['fallos']
 cerrados = sum(1 for d in dq.DEFECTOS if d[7] == 'Cerrado')
 abiertos_lista = [d for d in dq.DEFECTOS if d[7] != 'Cerrado']
 if abiertos_lista:
-    pendiente = ('Cada defecto abierto tiene su fase en `docs/arquitectura/PLAN-AUDITORIA-2.md` y la prueba que lo cerrará en la sección 2.'
+    pendiente = ('Cada defecto abierto tiene en la sección 2 la prueba o el paso que lo cerrará (DEF-079, además, su fase en `docs/arquitectura/PLAN-AUDITORIA-2.md`).'
                  + chr(10) * 2 + chr(10).join('%d. %s: %s' % (i, d[0], d[3]) for i, d in enumerate(abiertos_lista, start=1)))
-    lectura_abiertos = ('Quedan abiertos: %s, de la segunda auditoría (17-nov); de nuevo la lógica y la seguridad dominan, ahora en el despliegue y en la cola de la tableta.'
+    lectura_abiertos = ('Quedan abiertos: %s; de nuevo la lógica y la seguridad dominan, ahora en el despliegue y en la cola de la tableta.'
                         % ', '.join(d[0] for d in abiertos_lista))
 else:
     pendiente = ('No queda ningún defecto abierto. DEF-013 (una credencial en el historial de git) se cerró al reescribir el historial y rotar la '

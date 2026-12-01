@@ -99,10 +99,10 @@ Cada defecto se registra con tres campos separados: fallo observado, defecto loc
 | DEF-089 | 21-nov-2026 | Retiro del modo demostración de las multas | Dos textos del código seguían diciendo demostración después de quitar el aviso: el detalle de las estadísticas (montos ficticios mientras sea demostración) y la ayuda del monto de un tipo de multa | models/bus_fine_stats.py, models/bus_fine.py, i18n/*.po | Cerrado |
 | DEF-090 | 21-nov-2026 | Error de JavaScript informado en el sitio publicado | Al salir del mapa en vivo girando la rueda del ratón, el panel mostraba el error «Cannot read properties of undefined (reading «_leaflet_pos») | static/src/js/live_map.js, static/src/js/stop_picker.js | Cerrado |
 | DEF-091 | 23-nov-2026 | Revisión de seguridad de lo que se puede llamar por RPC | Un chofer (usuario de portal) con sesión web podía llamar por /web/dataset/call_kw al cliente de Traccar (leer todos los dispositivos con su identificador OsmAnd y todas las posiciones, crear dispositivos), leer los indicadores, crear el conjunto de recorridos simulados y borrar la credencial QR que se muestra a un gestor | models/traccar_api.py, models/bus_kpi.py, models/trip_simulator.py, models/bus_driver_edit.py | Cerrado |
-| DEF-092 | 23-nov-2026 | Revisión de seguridad del despliegue público | Los cuatro choferes de demostración del homelab tenían como contraseña su propio usuario (chofer1 a chofer4) en un sitio público; con DEF-091 bastaba para leer los identificadores de los GPS | scripts/demo_reportes.py | Cerrado |
+| DEF-092 | 23-nov-2026 | Revisión de seguridad del despliegue público | Los cuatro choferes de demostración del homelab tenían como contraseña su propio usuario (chofer1 a chofer4) en un sitio público; con DEF-091 bastaba para leer los identificadores de los GPS | scripts/demo_reportes.py | Abierto |
 | DEF-093 | 23-nov-2026 | Revisión de la documentación frente al PDF del proyecto | La matriz de trazabilidad, los requisitos y el guion de defensa citaban como evidencia a Grafana (retirado el 17-nov) y archivos que ya no existen (15-tablero-grafana.md, test_grafana_*.py, qa/grafana_smoke.py), y daban cifras viejas (544 pruebas de Odoo y 167 de Jest) | docs/calidad/*.md, docs/arquitectura/REQUISITOS.md, docs/academico/GUION_DEFENSA.md, README.md | Cerrado |
 
-Resumen: 93 registrados, 92 cerrados (99 %), 1 abiertos. Densidad: 13,9 defectos por KLOC (6,709 KLOC de Python sin pruebas).
+Resumen: 93 registrados, 91 cerrados (98 %), 2 abiertos. Densidad: 13,9 defectos por KLOC (6,709 KLOC de Python sin pruebas).
 
 ## 2. Análisis de causa raíz e impacto
 
@@ -654,9 +654,9 @@ Resumen: 93 registrados, 92 cerrados (99 %), 1 abiertos. Densidad: 13,9 defectos
 
 ### DEF-092: Los cuatro choferes de demostración del homelab tenían como contraseña su propio usuario (chofer1 a chofer4) en un sitio público; con DEF-091 bastaba para leer los identificadores de los GPS
 
-- **Causa raíz:** El script de datos de demostración, pensado primero para desarrollo, se reutilizó en el servidor público; la guía pedía cambiar las contraseñas a mano y no se hizo.
+- **Causa raíz:** El script de datos de demostración, pensado primero para desarrollo, se reutilizó en el servidor público; la guía pedía cambiar las contraseñas a mano y no se hizo. El script se corrigió, pero no se volvió a correr en el homelab: el 30-nov chofer3 y chofer4 seguían entrando con su usuario como contraseña.
 - **Categoría:** Seguridad
-- **Prueba que lo protege:** El script da contraseñas aleatorias, las muestra una vez y cambia la de un chofer que aún tenga su usuario como contraseña; comprobado en una base desechable (la contraseña vieja deja de servir)
+- **Prueba que lo protege:** Corregido en el código: el script da contraseñas aleatorias y cambia la de un chofer que aún tenga su usuario como contraseña (comprobado en una base desechable). Pendiente: correrlo en el homelab o archivar chofer3 y chofer4, y comprobar desde fuera que /bus_tracking/driver/login responde 401 con usuario = contraseña
 
 ### DEF-093: La matriz de trazabilidad, los requisitos y el guion de defensa citaban como evidencia a Grafana (retirado el 17-nov) y archivos que ya no existen (15-tablero-grafana.md, test_grafana_*.py, qa/grafana_smoke.py), y daban cifras viejas (544 pruebas de Odoo y 167 de Jest)
 
@@ -666,6 +666,7 @@ Resumen: 93 registrados, 92 cerrados (99 %), 1 abiertos. Densidad: 13,9 defectos
 
 ## 3. Qué falta para cerrar los abiertos
 
-Cada defecto abierto tiene su fase en `docs/arquitectura/PLAN-AUDITORIA-2.md` y la prueba que lo cerrará en la sección 2.
+Cada defecto abierto tiene en la sección 2 la prueba o el paso que lo cerrará (DEF-079, además, su fase en `docs/arquitectura/PLAN-AUDITORIA-2.md`).
 
 1. DEF-079: Android muestra «la aplicación no responde» durante el turno aunque la app sigue funcionando
+2. DEF-092: Los cuatro choferes de demostración del homelab tenían como contraseña su propio usuario (chofer1 a chofer4) en un sitio público; con DEF-091 bastaba para leer los identificadores de los GPS

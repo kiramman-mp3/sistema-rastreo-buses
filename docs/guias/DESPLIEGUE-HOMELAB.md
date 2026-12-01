@@ -1,6 +1,6 @@
 # Despliegue en el homelab
 
-Cómo corre hoy la demostración pública (`https://buses.madebyjohan.xyz`). Es el despliegue vigente desde el 21-nov-2026; la guía genérica para un servidor con IP pública (con Caddy y Let's Encrypt, y la VM de Azure que se usó antes) sigue en [`PRODUCCION.md`](PRODUCCION.md). Los datos de esta página se tomaron del servidor (`~/apps/buses`, `~/infra`) el 21-nov-2026; los secretos viven solo allí, nunca en el repositorio.
+Cómo corre hoy la demostración pública (`https://buses.madebyjohan.xyz`). Es el despliegue vigente desde el 21-nov-2026; la guía genérica para un servidor con IP pública (con Caddy y Let's Encrypt, y la VM de Azure que se usó antes) sigue en [`PRODUCCION.md`](PRODUCCION.md). Los datos de esta página se tomaron del servidor (`~/apps/buses`, `~/infra`) el 21-nov-2026 y se actualizaron el 30-nov-2026 (IP real, respaldos y restauración al desplegar); los secretos viven solo allí, nunca en el repositorio.
 
 ## Qué hay en el servidor
 
@@ -28,6 +28,7 @@ El `compose.yaml` del homelab parte de `docker-compose.prod.yml`, con estos camb
 - Postgres es local (contenedor `buses-db`), no Supabase.
 - No hay ACME ni puertos 80 y 443 publicados: el único camino de entrada es el túnel, por la red `edge`.
 - El Caddyfile se adaptó (`proxy/Caddyfile` es el de producción con TLS propio). Sigue bloqueando con 404 el webhook (`/bus_tracking/traccar/webhook`) y el gestor de bases (`/web/database/*`), que solo se alcanzan por la red interna.
+- Desde el 30-nov-2026 el Caddyfile pasa a Odoo la IP real del visitante: lee `Cf-Connecting-IP` (`client_ip_headers`, solo si la petición viene de una red privada, es decir de `cloudflared`) y la manda como `X-Forwarded-For {client_ip}`. Sin eso, Odoo (`proxy_mode`) tomaba la IP de `cloudflared` para todas las peticiones y los límites de intentos (inicio de sesión de la tableta, `/quejas`, `buses.json`) se compartían entre todos. Un `X-Forwarded-For` enviado por el cliente se ignora, y Cloudflare rechaza con 403 un `Cf-Connecting-IP` falso. Copia del archivo anterior: `~/apps/buses/Caddyfile.bak-20261130`.
 - `odoo.conf` del servidor: `dbfilter = ^buses$`, `list_db = False`, `proxy_mode = True`, 2 *workers*, un hilo de cron y límites de memoria de 1 GB (suave) y 1,25 GB (duro).
 
 ## Despliegue continuo
@@ -38,9 +39,9 @@ Qué hace cuando `main` tiene commits nuevos:
 
 1. Baja el commit (`git fetch --depth=1`) y actualiza `app/` con `git reset --hard`. Si `app/` tiene cambios locales sin commit, **no despliega** y deja la marca `FAILED-buses`.
 2. Reconstruye y levanta los contenedores (`docker compose up -d --build --remove-orphans`).
-3. Si cambió algo dentro de `addons/`, detiene Odoo, ejecuta `odoo -d buses -u bus_tracking --stop-after-init` (corre las migraciones de `addons/bus_tracking/migrations/`) y vuelve a levantar todo.
+3. Si cambió algo dentro de `addons/`, antes de tocar el código respalda la base con `~/apps/buses/backup.sh pre-deploy-<commit>`; si el respaldo falla, no despliega. Después detiene Odoo, ejecuta `odoo -d buses -u bus_tracking --stop-after-init` (corre las migraciones de `addons/bus_tracking/migrations/`) y vuelve a levantar todo.
 4. Espera hasta 3 minutos a que `https://buses.madebyjohan.xyz/web/login` responda 2xx o 3xx.
-5. Si algo falla, vuelve al commit anterior, lo levanta de nuevo y deja `FAILED-buses` con el commit que falló.
+5. Si algo falla, vuelve al commit anterior y, si había respaldo previo, restaura la base de Odoo desde él (primero en `buses_rollback` y, si sale bien, la cambia por `buses`). Luego levanta todo de nuevo y deja `FAILED-buses` con el commit que falló. Se pierden las posiciones que llegaron durante el despliegue; Traccar y el filestore no se restauran porque el despliegue no los cambia. Copia del script anterior: `~/infra/cd/deploy.sh.bak-20261130`.
 
 Solo corre un despliegue a la vez (`flock`). Para no esperar al cron:
 
@@ -55,13 +56,25 @@ Por esto, **integrar en `main` equivale a publicar**: sigue el flujo de ramas de
 
 ## Respaldos
 
-No hay un respaldo automático programado en este servidor (el cron solo tiene el despliegue y la rotación de logs). Antes de un cambio que toque datos, se vuelca la base a mano:
+Desde el 30-nov-2026 hay dos copias:
+
+| Copia | Dónde | Cuándo | Retención |
+|---|---|---|---|
+| En el servidor | `~/backups/buses/<fecha>/` (`odoo.dump`, `traccar.dump`, `filestore.tgz`, `SHA256SUMS`) | Cada día a las 03:00 (cron: `~/apps/buses/backup.sh`) y antes de cada actualización del módulo (`<fecha>-pre-deploy-<commit>`) | 14 días |
+| Fuera del equipo | `%USERPROFILE%\Respaldos\buses-homelab\` en el PC del autor | Tarea programada de Windows «Respaldos buses homelab»: cada día a las 09:00 y al iniciar sesión, con [`scripts/pull-homelab-backups.ps1`](../../scripts/pull-homelab-backups.ps1) | 60 días |
+
+`~/apps/buses/backup.sh` adapta [`scripts/backup.sh`](../../scripts/backup.sh) (pensado para `docker-compose.prod.yml` y `.env.prod`) a los contenedores `buses-db` y `buses-odoo`. Comprueba que cada volcado se pueda leer con `pg_restore --list` y escribe en `<fecha>.partial` hasta terminar, así que una carpeta sin ese sufijo es un respaldo completo. El script del PC solo baja carpetas terminadas y comprueba las sumas SHA-256.
+
+Si algo falla queda una marca: `~/backups/buses/FAILED` en el servidor (registro en `~/backups/buses/backup.log`) y `FAILED` en la carpeta del PC (registro en `pull.log`). El PC además avisa en `pull.log` si el último respaldo diario del servidor tiene más de dos días.
+
+Respaldo a mano y prueba de restauración en una base aparte (no toca `buses`):
 
 ```bash
-ssh homelab 'docker exec buses-db pg_dump -U odoo buses | gzip > ~/backups/buses-pre-<motivo>-<fecha>.sql.gz'
+ssh homelab '~/apps/buses/backup.sh manual'
+ssh homelab 'd=$(ls -d ~/backups/buses/20*Z | tail -1); docker exec buses-db createdb -U odoo buses_check && docker exec -i buses-db pg_restore -U odoo -d buses_check --no-owner < "$d/odoo.dump" && docker exec buses-db psql -U odoo -d buses_check -Atc "select count(*) from bus_position"; docker exec buses-db dropdb -U odoo buses_check'
 ```
 
-Los respaldos quedan en `~/backups/` del mismo servidor, así que no protegen de perder el equipo. El respaldo diario con `scripts/backup.sh` del repositorio está pensado para el servidor de [`PRODUCCION.md`](PRODUCCION.md).
+Los volcados anteriores (`buses-pre-cd-20261119T2159.sql.gz` y `buses-pre-demo-20261121.sql.gz`) siguen en `~/backups/`. No se respaldan los secretos (`.env`, `odoo.conf`, `admin_password`), que van en un gestor de contraseñas, ni los registros de Traccar.
 
 ## Datos de demostración para los reportes
 
@@ -96,12 +109,17 @@ Cambiar la contraseña cierra las sesiones de las tabletas de ese chofer; su cre
 | Ver el registro de Odoo | `ssh homelab 'docker logs --tail 100 buses-odoo'` |
 | Ver el último despliegue | `ssh homelab 'tail -20 ~/infra/cd/logs/deploy.log'` |
 | Saber si un despliegue falló | `ssh homelab 'ls ~/infra/cd/logs/FAILED-buses'` |
+| Ver los respaldos del servidor | `ssh homelab 'ls ~/backups/buses; tail -3 ~/backups/buses/backup.log'` |
+| Saber si un respaldo falló | `ssh homelab 'cat ~/backups/buses/FAILED'` y, en el PC, `Get-Content $env:USERPROFILE\Respaldos\buses-homelab\pull.log -Tail 5` |
 | Comprobar que hay GPS entrando | `https://buses.madebyjohan.xyz/bus_tracking/health` (200 `ok` o 503 `stale`) |
 
 ## Lo que no está resuelto
 
-- No hay respaldo automático ni copia fuera del equipo.
-- Las contraseñas de los choferes de demostración creados antes del 23-nov-2026 se cambian con el comando de la sección anterior.
-- Los límites de intentos de la API de la tableta y del portal cuentan por dirección IP. Detrás del túnel, Odoo solo ve la IP real si el Caddy del servidor confía en la red de `cloudflared` (`trusted_proxies`); si no, todos los choferes comparten un mismo límite de 10 inicios de sesión por minuto. Revisar el Caddyfile del servidor, que no está en este repositorio.
+- **DEF-092 sigue abierto en el servidor**: el 30-nov-2026 `chofer3` y `chofer4` seguían entrando con su usuario como contraseña. Se corrige con el comando de la sección anterior (o archivándolos) y se comprueba desde fuera que `/bus_tracking/driver/login` responde 401 con usuario = contraseña.
+- La copia fuera del equipo depende de que el PC del autor esté encendido; si pasa días apagado, se pone al día al iniciar sesión mientras el respaldo siga dentro de los 14 días del servidor.
+- Los avisos de fallo (despliegue o respaldo) son archivos `FAILED`: nadie recibe una notificación y no hay un monitor externo de disponibilidad.
+- Odoo 16 ya no recibe parches de seguridad de Odoo S.A. (solo las tres últimas versiones tienen soporte).
+- Ningún usuario interno tiene activada la verificación en dos pasos, aunque `auth_totp` está instalado.
+- `cloudflared` corre con la etiqueta `latest`, sin versión fija.
 - La salida a producción real (fase 46 de [`PLAN-AUDITORIA-2.md`](../arquitectura/PLAN-AUDITORIA-2.md): jornada con tabletas) sigue pendiente; este despliegue es la demostración.
 - El túnel de Cloudflare es un tercero en el camino de los datos: el GPS pasa por su red antes de llegar a Traccar.
