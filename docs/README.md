@@ -46,7 +46,7 @@ docs/
 │   ├── 02-estandares-y-reglas.md  # Estándares de codificación, convenciones y buenas prácticas
 │   ├── 03-plan-y-casos-de-prueba.md # Plan maestro de pruebas y matriz de casos de verificación
 │   ├── 04-resultados-y-metricas.md # Resultados de ejecución, cobertura y métricas de complejidad
-│   ├── 05-registro-de-defectos.md # Defectos DEF-001 a DEF-089 con causa raíz y estado (1 abierto)
+│   ├── 05-registro-de-defectos.md # Defectos DEF-001 a DEF-096 con causa raíz y estado (2 abiertos)
 │   ├── 06-lluvia-de-ideas.md      # Lluvia de ideas estructurada y matriz de priorización
 │   ├── 07-pareto.md               # Diagramas y análisis de Pareto (80/20) para defectos y fallos
 │   ├── 08-ishikawa.md             # Diagramas de causa y efecto (espina de pescado)
@@ -58,7 +58,7 @@ docs/
 │   ├── 14-metricas-de-transporte.md # Los 12 indicadores con fórmula, fuente, umbrales, SQL y resultado (generado del código)
 │   ├── 16-sonarqube.md            # Análisis estático con SonarQube: antes y después, interpretación y evidencia
 │   ├── 17-rendimiento-por-volumen.md # Tiempos de cada pantalla hasta 1 000 000 de posiciones
-│   ├── 18-mejora-continua-pdca.md # Ishikawa, Pareto y cinco ciclos PDCA (la etapa de la rúbrica y la revisión de seguridad del 23-nov)
+│   ├── 18-mejora-continua-pdca.md # Ishikawa, Pareto y seis ciclos PDCA (la etapa de la rúbrica, la revisión de seguridad del 23-nov y la del homelab del 30-nov)
 │   ├── 19-matriz-de-trazabilidad.md # Cada actividad, entregable y criterio con su evidencia
 │   ├── Informe_final_proyecto_rastreo_buses.pdf # Informe final del proyecto con las evidencias actuales
 │   ├── Informe_calidad_rastreo_buses.pdf # Informe de la evaluación del 28-oct-2026 (histórico)
@@ -134,3 +134,48 @@ Para saber en qué punto está el proyecto, empieza por [`arquitectura/ROADMAP.m
 | **Calidad** | [`calidad/`](calidad/) | Carpeta completa de calidad ISO 25010 | Auditores, QA Engineers |
 | **Académico** | [`BITACORA.md`](academico/BITACORA.md) | Bitácora de trabajo de ingeniería | Docentes, Evaluadores, Equipo |
 | **Académico** | [`GUION_DEFENSA.md`](academico/GUION_DEFENSA.md) | Guion para tribunal de grado | Estudiantes, Evaluadores |
+
+---
+
+## Cómo se mantiene esta documentación
+
+La fuente de verdad es este repositorio. La copia de [Notion](https://youthful-postage-ee8.notion.site/Sistema-de-rastreo-de-buses-UTA-documentaci-n-420c4ab8616d81bbb7e7d230d5a783db) es una foto del 21-nov-2026: no se actualiza sola, así que cuando se vuelva a publicar hay que decir de qué fecha es.
+
+### Reglas generales
+
+- Todo en español; los nombres técnicos, comandos y rutas van en `código`. Las fechas, como `30-nov-2026`.
+- Las cifras (pruebas, defectos, cobertura, versiones, tamaños) salen del código, de git o de `docs/calidad/evidencias/`: no se escriben de memoria. Si algo no se pudo comprobar, se dice.
+- Los secretos nunca entran al repositorio. Lo que vive solo en el servidor (Caddyfile del homelab, `deploy.sh`, `backup.sh`, cron) se describe en [`guias/DESPLIEGUE-HOMELAB.md`](guias/DESPLIEGUE-HOMELAB.md), con la copia `*.bak-<fecha>` que se deja antes de cambiarlo.
+- Los cambios de documentación van en una rama `docs/*`, con commits `docs:` (Conventional Commits, en inglés), y entran a `develop` con `git merge --no-ff`, como el resto del trabajo (ver `CLAUDE.md` en la raíz). Si el mismo cambio toca código o scripts, ese commit va aparte, en su rama `feature/*`, `fix/*` o `chore/*`.
+
+### Documentos generados (no se editan a mano)
+
+| Documento | Se genera con | A partir de |
+|---|---|---|
+| `calidad/03`, `04`, `05` y `07` y `calidad/figuras/` | `python -X utf8 qa/generar_docs.py` | `qa/datos_calidad.py` (defectos, problemas, Ishikawa) y `calidad/evidencias/` |
+| `calidad/14-metricas-de-transporte.md` | `scripts/doc_metricas.py` | El código de los indicadores |
+| `calidad/Informe_final_proyecto_rastreo_buses.pdf` | `python -X utf8 qa/generar_informe_final.py` (necesita `reportlab` y `matplotlib`) | Lo mismo, más el texto de `qa/generar_informe_final.py` |
+| `calidad/evidencias/` | `sh qa/ejecutar_todo.sh` (o `qa/ejecutar_todo.py`) | Una corrida completa de las pruebas, la suite en vivo y la auditoría |
+| `calidad/Informe_calidad_rastreo_buses.pdf` | — | Foto del 28-oct-2026; no se regenera |
+
+Para registrar un defecto se agrega su tupla al final de `DEFECTOS` en `qa/datos_calidad.py` (ID, fecha, cómo apareció, fallo, archivos, causa raíz, categoría, estado y prueba que lo protege) y se vuelven a correr los generadores. Un defecto de operación (algo que se arregla en el servidor o con un script) se cierra cuando se comprueba **en el servidor y desde fuera**, no cuando se corrige el script (ciclo 6 de [`calidad/18-mejora-continua-pdca.md`](calidad/18-mejora-continua-pdca.md)).
+
+### Qué se actualiza según el cambio
+
+| Cambio | Documentos |
+|---|---|
+| Cualquier sesión de trabajo | Una entrada en [`academico/BITACORA.md`](academico/BITACORA.md) con fecha y título, y las secciones *Qué se hizo*, *Qué se verificó* (tabla de prueba y resultado), *Problemas encontrados* y *Pendiente o sin confirmar* |
+| Una etapa o revisión terminada | Fila en *Lo hecho* de [`arquitectura/ROADMAP.md`](arquitectura/ROADMAP.md), su línea de cifras, *Pendientes que no son código* y la fecha de actualización |
+| Defectos nuevos o un cambio de estado | `qa/datos_calidad.py` y los generadores; si salen de una revisión, un ciclo en `calidad/18-mejora-continua-pdca.md` (Planificar, Hacer, Verificar, Actuar y tabla de antes y después) |
+| Algo cambia en el servidor del homelab | `guias/DESPLIEGUE-HOMELAB.md` (incluye la fecha en que se tomaron los datos y *Lo que no está resuelto*) |
+| Un script nuevo | `scripts/README.md` y, si cambia la estructura, el árbol del `README.md` de la raíz |
+| Un endpoint, una migración o una regla de negocio | Las tablas del `README.md` de la raíz y el documento técnico del área |
+| La retención de datos o de respaldos | `diseno/PRIVACIDAD.md` y `BACKUP_DAYS` en `addons/bus_tracking/models/privacy_text.py`, que es lo que promete la página pública |
+
+### Cifras repetidas a mano
+
+El total de defectos, cuántos están abiertos, el número de ciclos PDCA y el de pruebas se repiten fuera de los documentos generados. Al cambiarlos hay que revisar: el `README.md` de la raíz (sección de calidad y roadmap), la línea de `05-registro-de-defectos.md` en este índice, `calidad/README.md` (índice y estado resumido), `academico/GUION_DEFENSA.md` (preguntas, sección de defectos y cifras finales), `calidad/19-matriz-de-trazabilidad.md`, `arquitectura/ROADMAP.md` y el texto de `qa/generar_informe_final.py`. Para encontrar las que quedaron viejas:
+
+```bash
+grep -rn "93 defectos\|92 cerrados\|cinco ciclos" README.md docs --include=*.md   # con las cifras anteriores
+```

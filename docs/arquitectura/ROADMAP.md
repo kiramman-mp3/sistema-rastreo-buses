@@ -1,8 +1,8 @@
 # Roadmap del proyecto
 
-Vista única de todo lo que se hizo y de lo que falta, en orden. El detalle de cada etapa está en su plan; la historia día a día en [`../academico/BITACORA.md`](../academico/BITACORA.md). Actualizado el 2026-11-21.
+Vista única de todo lo que se hizo y de lo que falta, en orden. El detalle de cada etapa está en su plan; la historia día a día en [`../academico/BITACORA.md`](../academico/BITACORA.md). Actualizado el 2026-11-30.
 
-Estado: versión del módulo `16.0.1.11.0` en `main` y `develop` (multas como reales), app de tableta `1.4.1`, última etiqueta y release `v1.0.0` (21-nov-2026). La demostración está desplegada en un homelab con despliegue continuo desde `main` ([`../guias/DESPLIEGUE-HOMELAB.md`](../guias/DESPLIEGUE-HOMELAB.md)). Fases 38 a 45 de la segunda auditoría integradas. **No apto todavía para producción general**: falta la fase 46, las pruebas reales. El nombre `v1.0.0` se dio a la release de la demostración por decisión del usuario; no significa que la fase 46 esté superada.
+Estado: versión del módulo `16.0.1.11.0` en `main` y `develop` (multas como reales), app de tableta `1.4.1`, última etiqueta y release `v1.0.0` (21-nov-2026). La demostración está desplegada en un homelab con despliegue continuo desde `main` ([`../guias/DESPLIEGUE-HOMELAB.md`](../guias/DESPLIEGUE-HOMELAB.md)). Fases 38 a 45 de la segunda auditoría integradas. **No apto todavía para producción general**: falta la fase 46, las pruebas reales. El nombre `v1.0.0` se dio a la release de la demostración por decisión del usuario; no significa que la fase 46 esté superada. La revisión del 30-nov confirmó el veredicto: lista como demostración, no para producción real (DEF-092 abierto en el servidor, sin avisos de fallo ni 2FA, Odoo 16 sin parches de seguridad).
 
 ## 1. Lo hecho
 
@@ -27,6 +27,7 @@ Estado: versión del módulo `16.0.1.11.0` en `main` y `develop` (multas como re
 | Multas como reales y cierre previo a `main` | 21-nov | MR1 a MR6 | Se retira el modo demostración de las multas (sin `demo` en la API, sin aviso en la ficha ni en la tableta, sin la casilla `fines_real`), migración 16.0.1.11.0, tableta 1.4.1, versiones alineadas, costo del detector y de la migración medidos; DEF-087 a DEF-089 | [`PLAN-MULTAS-REALES.md`](PLAN-MULTAS-REALES.md) |
 | Release, despliegue en el homelab y datos de demostración | 21-nov | — | Compilación del APK y el IPA 1.4.1 con EAS, release `v1.0.0`, CI en verde; la demostración pasa de la VM de Azure a un homelab (túnel de Cloudflare, Postgres 17, despliegue continuo desde `main` con vuelta atrás); `scripts/demo_reportes.py` agrega 21 días de viajes simulados, multas y quejas para mostrar los reportes (local y homelab); corrección del error de zoom al salir del mapa en vivo (DEF-090) | [`../guias/DESPLIEGUE-HOMELAB.md`](../guias/DESPLIEGUE-HOMELAB.md) |
 | Revisión frente al PDF y de seguridad | 23-nov | — | Lo que una sesión de chofer puede llamar por RPC queda limitado (cliente de Traccar, indicadores, simulador y credencial QR, con 13 pruebas nuevas); contraseñas aleatorias para los choferes de demostración; documentación sin Grafana y con las cifras de una corrida nueva de `qa/ejecutar_todo.py`; DEF-091 a DEF-093 | [`../calidad/18-mejora-continua-pdca.md`](../calidad/18-mejora-continua-pdca.md) |
+| Revisión de preparación para producción del homelab | 30-nov | — | Odoo ve la IP real del visitante detrás del túnel (límites de intentos por persona); respaldo diario con copia a un PC y restauración probada; `deploy.sh` respalda antes de migrar y restaura si falla; DEF-092 reabierto (dos choferes de demostración con contraseña débil en el servidor); DEF-094 a DEF-096 | [`../guias/DESPLIEGUE-HOMELAB.md`](../guias/DESPLIEGUE-HOMELAB.md) |
 | Correcciones de la segunda auditoría | 17-nov | 38 a 45 | Portal sin XSS, colas de la tableta seguras, despliegue sobre Supabase, acceso al panel, turnos y alertas, servidor y GPS de la tableta, permisos de choferes, carga y purga, build; DEF-051 a DEF-062 cerrados | [`PLAN-AUDITORIA-2.md`](PLAN-AUDITORIA-2.md) |
 
 Cifras al cierre de la etapa de la rúbrica (5-nov): 544 pruebas de Odoo, 167 de Jest, 96 % de cobertura de Python según `odoo_test.log`, SonarQube con el Quality Gate aprobado, 50 defectos registrados y cerrados.
@@ -38,6 +39,8 @@ Cifras al 18-nov: 555 pruebas de Odoo (bajan al retirar las de Grafana), 186 de 
 Cifras al 21-nov (`develop`): 626 pruebas de Odoo (comando del CI, 0 fallos), 197 de Jest, flake8, lint y typecheck sin avisos; DEF-087 a DEF-089 cerrados. Con DEF-090 (zoom del mapa), 90 defectos registrados y 89 cerrados; el abierto es DEF-079.
 
 Cifras al 23-nov (`qa/ejecutar_todo.py` completo): 639 pruebas de Odoo (0 fallos; 13 nuevas de acceso por RPC), 197 de Jest, cobertura de Python 94,3 % (sentencias y ramas) y de la tableta 89,2 %, suite en vivo 47 de 47, auditoría de 1000 peticiones sin 5xx; 93 defectos registrados y 92 cerrados (abierto: DEF-079).
+
+Cifras al 30-nov: sin cambios de código del módulo ni de la tableta desde el 23-nov (mismas pruebas); 96 defectos registrados y 94 cerrados (abiertos: DEF-079 y DEF-092).
 
 Cifras al 20-nov (control de multas, tras reinstalar el entorno de desarrollo desde cero): 625 pruebas de Odoo, todas pasan (DEF-084 cerrado). 197 pruebas de Jest. 86 defectos registrados, 85 cerrados (abierto: DEF-079).
 
@@ -62,7 +65,7 @@ Hitos:
 
 - **Piloto vigilado** (`v0.9.6-beta`): fases 38, 39 y 40 integradas. Pocos buses, con alguien mirando el panel.
 - **Candidata** (`v1.0.0-rc1`): fases 41 a 45 integradas y suite completa en verde. **Alcanzado el 18-nov-2026**: etiqueta en `main`, release en GitHub con el APK y el IPA 1.2.0, y la VM de Azure actualizada.
-- **Producción**: fase 46 superada, es decir una jornada real sin defectos críticos y respaldos fuera del servidor. La etiqueta `v1.0.0` ya se usó el 21-nov-2026 para la release de la demostración (módulo 16.0.1.11.0, tableta 1.4.1), así que la salida a producción real necesitará otro número de versión.
+- **Producción**: fase 46 superada, es decir una jornada real sin defectos críticos y respaldos fuera del servidor (en el homelab hay copia diaria a un PC desde el 30-nov). La etiqueta `v1.0.0` ya se usó el 21-nov-2026 para la release de la demostración (módulo 16.0.1.11.0, tableta 1.4.1), así que la salida a producción real necesitará otro número de versión.
 
 Decisiones ya tomadas: base de producción en **Supabase** (17-nov), que amplía la fase 39 con soporte de base externa en los scripts.
 
@@ -97,5 +100,9 @@ Hito **Multas demostrables**: alcanzado el 20-nov-2026 en `develop` (sin etiquet
 - Pruebas de usabilidad con personas (fase 31).
 - Confirmar con el docente que los reportes de Odoo sirven en lugar de Power BI (Grafana se retiró el 17-nov).
 - Dominio institucional y correo real (el dominio actual, `madebyjohan.xyz`, es personal).
-- Respaldo automático y copia fuera del equipo en el homelab: hoy solo hay volcados manuales en `~/backups/` (ver [`../guias/DESPLIEGUE-HOMELAB.md`](../guias/DESPLIEGUE-HOMELAB.md)).
-- Cambiar la contraseña de los choferes de demostración (`chofer1` a `chofer4`) o desactivarlos si el sitio sigue público.
+- DEF-092 en el homelab: cambiar la contraseña de `chofer3` y `chofer4` o archivarlos mientras el sitio siga público, y comprobar desde fuera que ya no entran.
+- Avisos cuando falle un despliegue o un respaldo (hoy son archivos `FAILED`) y un monitor externo sobre `/bus_tracking/health`.
+- Verificación en dos pasos (`auth_totp`) para el personal del panel.
+- Plan de versión de Odoo: la 16 ya no recibe parches de seguridad.
+- Fijar la versión de `cloudflared` (hoy `latest`).
+- Actualizar la copia publicada en Notion (es del 21-nov).

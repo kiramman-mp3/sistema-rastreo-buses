@@ -119,7 +119,23 @@ lo que se prioriza es probar contra la plataforma de verdad temprano.
 |---|---|---|
 | Ataques por RPC que funcionan con la sesión de un chofer | 6 de 6 | **0 de 6** |
 | Pruebas de acceso por RPC que fallan | 8 de 13 | **0 de 13** |
-| Choferes de demostración con su usuario como contraseña | 4 de 4 | **0** al volver a correr el script |
+| Choferes de demostración con su usuario como contraseña | 4 de 4 | **0** al volver a correr el script; en el homelab, **2 de 2** activos el 30-nov porque no se volvió a correr (DEF-092 reabierto) |
+
+### Ciclo 6: preparación del homelab para producción (DEF-092, DEF-094 a DEF-096, 30-nov-2026)
+
+| Fase | Qué se hizo |
+|---|---|
+| **Planificar** | Pregunta: ¿está el despliegue público listo para producción? Se revisó el servidor por SSH (contenedores, cron, `deploy.sh`, Caddyfile, `odoo.conf`, registros, usuarios) y el sitio desde fuera (rutas bloqueadas, cabeceras, JSON-RPC, inicio de sesión). Hipótesis: lo que la guía dejaba como «pendiente» o «revisar» (respaldos, IP real, contraseñas de demostración) seguía sin hacer |
+| **Hacer** | Se confirmaron las tres: los límites de intentos se compartían (Odoo veía solo la IP de `cloudflared`), no había respaldo automático y dos choferes de demostración entraban con su usuario como contraseña. Además, la vuelta atrás de `deploy.sh` dejaba la base migrada. Se cambió el Caddyfile del servidor (IP real), se agregó un respaldo diario con copia a un PC y se hizo que `deploy.sh` respalde antes de migrar y restaure si falla. Las contraseñas no se cambiaron por decisión del usuario |
+| **Verificar** | Odoo registra la IP pública del visitante y descarta un `X-Forwarded-For` falso; el primer respaldo se restauró en una base aparte (4067 posiciones, módulo 16.0.1.11.0); la restauración de `deploy.sh` se probó contra una base desechable; el PC bajó el respaldo y comprobó las sumas; el sitio siguió respondiendo 200 |
+| **Actuar** | Regla nueva: un defecto que se corrige en un script de operación no se cierra hasta comprobarlo **en el servidor** y desde fuera (DEF-092 se cerró el 23-nov con el script corregido pero sin correrlo). Lo que la guía del homelab marque como «revisar» se revisa en la siguiente visita al servidor, no se arrastra |
+
+| Medida | Antes | Después |
+|---|---|---|
+| IP que ve Odoo en las peticiones públicas | La de `cloudflared` en el 100 % | La del visitante |
+| Respaldos automáticos del sitio público | 0 (dos volcados manuales en el mismo disco) | Diario, con copia fuera del equipo y restauración probada |
+| Despliegue fallido después de migrar | Código viejo sobre base migrada | Base restaurada desde el respaldo previo |
+| Choferes de demostración con su usuario como contraseña | 2 de 2 activos | **2 de 2** (pendiente, por decisión del usuario) |
 
 ## 5. Lo que cambió en el proceso
 

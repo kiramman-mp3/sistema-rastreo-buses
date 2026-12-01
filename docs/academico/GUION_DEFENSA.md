@@ -53,14 +53,14 @@ Fuente: `docs/calidad/02-estandares-y-reglas.md` §1.1 (reglas R17 a R24) y las 
 | ¿Qué porcentaje de recorridos se ha cumplido correctamente? | Cumplimiento de ruta (T1) | Recorridos que llegaron a todas las paradas entre los cerrados |
 | ¿Cuáles son las incidencias más frecuentes? | Pestaña Incidencias del tablero (Pareto) y el reporte en PDF | Pocos tipos explican la mayoría; en los datos de prueba, sin señal y llegada tarde |
 | ¿Qué tan confiable es el sistema implementado? | Pestaña Calidad del sistema: S1 a S4 y `docs/calidad/17-rendimiento-por-volumen.md` | Integridad de posiciones, exactitud de la sincronización, tiempo de respuesta (p95 menor que 2 s hasta 1 000 000 de posiciones) y detección correcta (12 de 12) |
-| ¿Qué mejoras se realizaron para incrementar la calidad? | `docs/calidad/18-mejora-continua-pdca.md` y `16-sonarqube.md` | 16 bugs y 12 vulnerabilidades de SonarQube a 0; 93 defectos registrados y 92 cerrados con su prueba (el abierto, DEF-079, es un aviso de Android 17); 639 + 197 pruebas |
+| ¿Qué mejoras se realizaron para incrementar la calidad? | `docs/calidad/18-mejora-continua-pdca.md` y `16-sonarqube.md` | 16 bugs y 12 vulnerabilidades de SonarQube a 0; 96 defectos registrados y 94 cerrados con su prueba (abiertos: DEF-079, un aviso de Android 17, y DEF-092, contraseñas de demostración pendientes en el homelab); 639 + 197 pruebas |
 
 ## A.5. Calidad, diseño y mejoras (≈ 4 min)
 
 - **Diseño** (`docs/arquitectura/ARQUITECTURA-Y-DATOS.md`): Traccar reenvía a Odoo; Odoo evalúa recorridos y reglas y calcula indicadores con SQL; un tablero y un reporte en PDF. *«El indicador es una consulta que se puede ejecutar: no hay números escritos a mano.»*
 - **Pruebas** (`docs/calidad/03-plan-y-casos-de-prueba.md`, `19-matriz-de-trazabilidad.md`): caja negra y blanca, integración Traccar–Odoo con la auditoría de sincronización, rendimiento por volumen.
 - **Calidad** (`docs/calidad/16-sonarqube.md`): Quality Gate aprobado, 0 bugs, 0 vulnerabilidades abiertas, cobertura 78,4 % en SonarQube (5-nov) y 94,3 % de Python con `coverage.py` (23-nov); **límites**: el JavaScript del módulo no tiene pruebas unitarias y Community no analiza inyecciones ni dependencias.
-- **Mejora continua** (`18-mejora-continua-pdca.md`): Ishikawa, Pareto y cinco ciclos PDCA con comparación antes y después.
+- **Mejora continua** (`18-mejora-continua-pdca.md`): Ishikawa, Pareto y seis ciclos PDCA con comparación antes y después.
 
 ## A.6. Ensayo
 
@@ -222,25 +222,26 @@ Cifras de la corrida del 23-nov-2026 (`qa/ejecutar_todo.py`). La evaluación del
 
 ## 8. Defectos abiertos y limitaciones (1 min 30 s)
 
-*"Hay 93 defectos registrados, cada uno con su causa raíz y la prueba que lo protege. 92 están cerrados. El abierto, DEF-079, es un aviso de Android 17 en una librería de Expo que no detiene el GPS."*
+*"Hay 96 defectos registrados, cada uno con su causa raíz y la prueba que lo protege. 94 están cerrados. Quedan dos abiertos: DEF-079, un aviso de Android 17 en una librería de Expo que no detiene el GPS, y DEF-092, dos choferes de demostración que en el servidor público todavía tienen su usuario como contraseña."*
 
 | Defectos | De dónde salieron | Estado |
 |---|---|---|
 | DEF-008 a DEF-010 | Evaluación del 28-oct: posiciones imposibles y HTTP 500 en el webhook | Cerrados |
 | DEF-011 a DEF-026 | Primera auditoría (2-nov): credencial QR, choferes con acceso al panel, GPS de un bus sin turno | Cerrados |
 | DEF-051 a DEF-062 | Segunda auditoría (17-nov): XSS en el portal, colas de la tableta, permisos de choferes | Cerrados |
-| DEF-091 y DEF-092 | Revisión de seguridad (23-nov): un chofer podía llamar por RPC al cliente de Traccar y a los indicadores; los choferes de demostración tenían su usuario como contraseña | Cerrados (13 pruebas nuevas; 8 fallaban antes) |
+| DEF-091 y DEF-092 | Revisión de seguridad (23-nov): un chofer podía llamar por RPC al cliente de Traccar y a los indicadores; los choferes de demostración tenían su usuario como contraseña | DEF-091 cerrado (13 pruebas nuevas; 8 fallaban antes). DEF-092 reabierto el 30-nov: el script está corregido, pero en el homelab `chofer3` y `chofer4` seguían con la contraseña débil |
+| DEF-094 a DEF-096 | Revisión del homelab (30-nov): los límites de intentos se compartían detrás del túnel, no había respaldo automático y un despliegue fallido dejaba la base migrada | Cerrados (IP real comprobada en el registro de Odoo; restauración probada en una base aparte) |
 | DEF-079 | Aviso de Android 17 en `expo-task-manager` | **Abierto** (no afecta el envío del GPS) |
 
 - **Causa raíz que se repite:** reglas que se cumplían sólo en un lado: el botón oculto en la vista pero el método abierto. La primera auditoría lo encontró en la credencial QR y la revisión del 23-nov en los métodos que Odoo deja llamar por RPC. Ahora cada regla se comprueba en el servidor y tiene una prueba que llama como un chofer.
-- **Mejora continua:** cinco ciclos PDCA con antes y después (`18-mejora-continua-pdca.md`).
+- **Mejora continua:** seis ciclos PDCA con antes y después (`18-mejora-continua-pdca.md`).
 
 **Limitaciones que hay que decir en voz alta:**
 
 - No se ha hecho una jornada real con tabletas (fase 46): el GPS se probó con un celular, con el emulador y simulado por HTTP.
 - El JavaScript del módulo (mapa y tablero) no tiene pruebas unitarias.
 - SonarQube se corrió a mano el 5-nov; el CI corre flake8, ESLint, `tsc`, Jest, gitleaks y la suite de Odoo.
-- La demostración está desplegada con dominio público (`buses.madebyjohan.xyz`) en un homelab, no en un servidor de producción: no hay respaldo automático ni copia fuera del equipo.
+- La demostración está desplegada con dominio público (`buses.madebyjohan.xyz`) en un homelab, no en un servidor de producción. Desde el 30-nov tiene respaldo diario con copia a un PC, pero no avisa cuando algo falla, el personal no usa 2FA y Odoo 16 ya no recibe parches de seguridad.
 - El kichwa es un borrador sin revisión de una persona hablante.
 - No hay QA independiente: quien desarrolla también probó.
 
@@ -255,7 +256,7 @@ Cifras de la corrida del 23-nov-2026 (`qa/ejecutar_todo.py`). La evaluación del
 **Próximos pasos, en orden:**
 
 1. Jornada real con tabletas (fase 46), con corte de red y SOS sin señal.
-2. Respaldo automático con copia fuera del equipo en el homelab.
+2. Cambiar las contraseñas de los choferes de demostración del homelab (DEF-092) y poner avisos de fallo y un monitor externo.
 3. Pruebas unitarias del JavaScript del módulo.
 4. Volver a correr SonarQube con el código actual.
 5. Revisar el kichwa con una persona hablante.
@@ -306,7 +307,7 @@ El webhook exige un secreto en cabecera y lo compara en tiempo constante; en pro
 Un cron consulta `/api/positions` cada minuto como respaldo, y hay una prueba que comprueba que sobrevive a errores de Traccar. Además `/bus_tracking/health` responde 503 si no llegan posiciones. Falta conectar un servicio externo que avise.
 
 **14. ¿Se puede recuperar tras un desastre?**
-Hay respaldos de Odoo, Traccar y el filestore con checksums y retención, y se probó la restauración en una base paralela y una restauración completa. Falta copiar los respaldos fuera del servidor, y en el homelab de la demostración aún no hay respaldo automático.
+Hay respaldos de Odoo, Traccar y el filestore con checksums y retención, y se probó la restauración en una base paralela y una restauración completa. En el homelab de la demostración hay respaldo diario desde el 30-nov, con copia a un PC, y si un despliegue falla después de migrar la base se restaura sola desde el respaldo previo. Falta que alguien reciba un aviso cuando un respaldo falla.
 
 **15. ¿Cuánto costaría tenerlo en Azure?**
 No hay un cálculo en el proyecto. El plan recomienda una máquina virtual de 2 vCPU y 4 a 8 GB, suficiente para 100 buses o menos, pero no se probó contra una suscripción real. No dar una cifra sin calcularla antes.
@@ -326,7 +327,7 @@ No hay un cálculo en el proyecto. El plan recomienda una máquina virtual de 2 
 | Tiempo medio | 0,030 s |
 | Capacidad medida / necesaria | 47,8 req/s / 10 req/s |
 | Indicadores | 12 (8 de transporte y 4 de calidad) |
-| Defectos | 93 registrados, 92 cerrados, 1 abierto (DEF-079) |
+| Defectos | 96 registrados, 94 cerrados, 2 abiertos (DEF-079 y DEF-092) |
 | Metas del cuadro de mando | 12 de 12 cumplidas (28-oct: 8 de 12) |
 | Política | 7 reglas |
 | Lluvia de ideas | 94 ideas |

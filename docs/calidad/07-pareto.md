@@ -22,24 +22,24 @@ Fallos de la suite en vivo (3) y de la auditoría aleatoria (57), por causa. Las
 
 | Categoría | Defectos | % | % acumulado |
 |---|---|---|---|
-| Lógica | 28 | 30,1 % | 30,1 % |
-| Seguridad | 16 | 17,2 % | 47,3 % |
-| Configuración | 12 | 12,9 % | 60,2 % |
-| Accesibilidad y diseño | 7 | 7,5 % | 67,7 % |
-| Interfaz | 5 | 5,4 % | 73,1 % |
-| Validación de entrada | 5 | 5,4 % | 78,5 % |
-| Entorno | 4 | 4,3 % | 82,8 % |
-| Proceso | 4 | 4,3 % | 87,1 % |
-| Internacionalización | 3 | 3,2 % | 90,3 % |
-| Infraestructura y despliegue | 2 | 2,2 % | 92,5 % |
-| Migración | 2 | 2,2 % | 94,6 % |
-| Accesibilidad | 1 | 1,1 % | 95,7 % |
-| Contenido | 1 | 1,1 % | 96,8 % |
-| Interfaz y vistas | 1 | 1,1 % | 97,8 % |
-| Permisos | 1 | 1,1 % | 98,9 % |
-| Rendimiento | 1 | 1,1 % | 100,0 % |
+| Lógica | 28 | 29,2 % | 29,2 % |
+| Seguridad | 17 | 17,7 % | 46,9 % |
+| Configuración | 12 | 12,5 % | 59,4 % |
+| Accesibilidad y diseño | 7 | 7,3 % | 66,7 % |
+| Interfaz | 5 | 5,2 % | 71,9 % |
+| Validación de entrada | 5 | 5,2 % | 77,1 % |
+| Entorno | 4 | 4,2 % | 81,2 % |
+| Infraestructura y despliegue | 4 | 4,2 % | 85,4 % |
+| Proceso | 4 | 4,2 % | 89,6 % |
+| Internacionalización | 3 | 3,1 % | 92,7 % |
+| Migración | 2 | 2,1 % | 94,8 % |
+| Accesibilidad | 1 | 1,0 % | 95,8 % |
+| Contenido | 1 | 1,0 % | 96,9 % |
+| Interfaz y vistas | 1 | 1,0 % | 97,9 % |
+| Permisos | 1 | 1,0 % | 99,0 % |
+| Rendimiento | 1 | 1,0 % | 100,0 % |
 
-**Lectura:** con la auditoría del 2-nov la lógica y la seguridad pasan a encabezar: los defectos ya no están en la entrada de datos sino en reglas que se cumplían sólo en un lado (la vista y no el método, la tableta y no el servidor). Quedan abiertos: DEF-079, de la segunda auditoría (17-nov); de nuevo la lógica y la seguridad dominan, ahora en el despliegue y en la cola de la tableta.
+**Lectura:** con la auditoría del 2-nov la lógica y la seguridad pasan a encabezar: los defectos ya no están en la entrada de datos sino en reglas que se cumplían sólo en un lado (la vista y no el método, la tableta y no el servidor). Quedan abiertos: DEF-079, DEF-092; de nuevo la lógica y la seguridad dominan, ahora en el despliegue y en la cola de la tableta.
 
 ## 3. Problemas encontrados durante la construcción (63)
 
