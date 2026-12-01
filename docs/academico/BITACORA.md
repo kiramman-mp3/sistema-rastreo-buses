@@ -1657,4 +1657,4 @@ Resolución de incidencias reportadas en campo donde los teléfonos conectados n
 
 ### Pendiente o sin confirmar
 
-- `09-cumplimiento-iso.md` sigue con las cifras del 28-oct en ISO 25010 (544 pruebas en vez de 639) y algunas acciones de mejora ya hechas (SonarQube).
+- `09-cumplimiento-iso.md` (actualizado después, en la rama `docs/cumplimiento-al-dia`): tenía las cifras del 28-oct (544 pruebas en vez de 639; 150 en 12207), daba como abiertos defectos ya cerrados (DEF-013, DEF-051, DEF-054 a DEF-056 y la credencial QR en claro) y pedía mejoras hechas (revisión de secretos en el CI, versionado semántico). Se puso al día la evidencia sin cambiar ninguna valoración; SonarQube en el CI y el segundo factor obligatorio siguen pendientes.

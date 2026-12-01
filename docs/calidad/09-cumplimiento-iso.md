@@ -1,6 +1,6 @@
 # Cumplimiento de ISO/IEC 25010, ISO/IEC/IEEE 12207, CMMI e ISO/IEC/IEEE 29119-3
 
-Cómo se cumple (o no) cada estándar, con la evidencia. Es una **autoevaluación del equipo**, no una auditoría ni una certificación. Niveles: **Cumple** (hay evidencia directa), **Parcial** (hay evidencia pero falta algo), **No evaluado** (no se midió) y **No aplica**; en CMMI, **No cumple** es que no hay evidencia. Las cifras son las de la ejecución del 28-oct-2026 (`04-resultados-y-metricas.md`).
+Cómo se cumple (o no) cada estándar, con la evidencia. Es una **autoevaluación del equipo**, no una auditoría ni una certificación. Niveles: **Cumple** (hay evidencia directa), **Parcial** (hay evidencia pero falta algo), **No evaluado** (no se midió) y **No aplica**; en CMMI, **No cumple** es que no hay evidencia. Las cifras son las de la ejecución completa del 23-nov-2026 (`04-resultados-y-metricas.md`); la revisión del homelab del 30-nov se refleja donde aplica.
 
 ## 1. ISO/IEC 25010: calidad del producto
 
@@ -9,7 +9,7 @@ Ocho características y sus subcaracterísticas.
 | Característica | Subcaracterística | Nivel | Evidencia |
 |---|---|---|---|
 | Adecuación funcional | Completitud funcional | Cumple | Mapa, portal, quejas, push, turnos y app del chofer, **horarios y asignación, recorridos programados, reglas de incumplimiento, 12 indicadores, tablero en Odoo con reporte en PDF, multas y Fleet** (`docs/calidad/19-matriz-de-trazabilidad.md`); el kichwa está sin revisión de una persona hablante |
-| | Corrección funcional | Parcial | 544 pruebas de Odoo, 167 de la app y 47 casos en vivo pasan; los 12 recorridos simulados dan lo esperado (12 de 12). La segunda auditoría (17-nov) abrió 12 defectos (DEF-051 a DEF-062), entre ellos pérdida de un SOS en cola, de posiciones al cerrar el turno y una falsa alerta tras cada turno; su corrección está en `docs/arquitectura/PLAN-AUDITORIA-2.md` |
+| | Corrección funcional | Parcial | 639 pruebas de Odoo, 197 de la app y 47 casos en vivo pasan; los 12 recorridos simulados dan lo esperado (12 de 12). Los 12 defectos de la segunda auditoría (17-nov, DEF-051 a DEF-062), entre ellos la pérdida de un SOS en cola, de posiciones al cerrar el turno y una falsa alerta tras cada turno, están cerrados (`docs/arquitectura/PLAN-AUDITORIA-2.md`). Falta una jornada real con tabletas |
 | | Pertinencia funcional | Parcial | Recorridos automáticos y pasajero sin login, como pidió el cliente; sin validar con personas usuarias |
 | Eficiencia de desempeño | Comportamiento temporal | Cumple | Media de 0,036 s en la auditoría; p95 de cada pantalla menor que 160 ms hasta 100 000 posiciones y 5 000 recorridos y de 704 ms con 1 000 000 y 50 000 (`17-rendimiento-por-volumen.md`); P7 (un bus, 20 hilos) está en el límite de 2 s |
 | | Uso de recursos | No evaluado | No se midió CPU ni memoria |
@@ -22,11 +22,11 @@ Ocho características y sus subcaracterísticas.
 | | Protección ante errores del usuario | Cumple | U1: 7 de 7 mensajes de rechazo claros, sin SQL ni trazas; el formulario conserva lo escrito |
 | | Estética de la interfaz | Parcial | Diseño pulido el 28-oct; fotos provisionales |
 | | Accesibilidad | Parcial | Tipografía legible, foco visible, `prefers-reduced-motion`; sin auditoría formal |
-| Fiabilidad | Madurez | Cumple | 0 fallos en 544 pruebas de Odoo y 167 de la app; 1 000 de 1 000 peticiones de la auditoría correctas, sin respuestas 5xx |
+| Fiabilidad | Madurez | Cumple | 0 fallos en 639 pruebas de Odoo y 197 de la app; 1 000 de 1 000 peticiones de la auditoría correctas, sin respuestas 5xx |
 | | Disponibilidad | No evaluado | Hay `/health` y healthchecks; no se midió en un servidor real |
 | | Tolerancia a fallos | Parcial | Cron de respaldo del webhook; sobrevive a errores de Traccar (`test_cron_survives_traccar_errors`); falla ante datos mal formados |
 | | Capacidad de recuperación | Cumple | Respaldo y restauración (en base paralela y completa) probados; en el homelab, respaldo diario con copia a un PC desde el 30-nov y restauración automática si falla un despliegue que ya migró la base |
-| Seguridad | Confidencialidad | Parcial | Privacidad por diseño, contacto restringido y borrado a 90 días, límite de login de la tableta, choferes de portal sin acceso al panel, credencial QR legible sólo por administradores y token de la tableta sólo en el almacén seguro (auditoría del 2-nov). La contraseña que quedó en el historial se rotó y el historial se reescribió (DEF-013, cerrado). En contra (auditoría del 17-nov): XSS guardado en el portal con nombres de paradas (DEF-051), panel de Traccar público (DEF-055), login del panel sin límite ni 2FA (DEF-056) y credencial QR guardada en claro, legible por managers |
+| Seguridad | Confidencialidad | Parcial | Privacidad por diseño, contacto restringido y borrado a 90 días, límite de login de la tableta, choferes de portal sin acceso al panel, credencial QR legible sólo por administradores y token de la tableta sólo en el almacén seguro (auditoría del 2-nov). La contraseña que quedó en el historial se rotó y el historial se reescribió (DEF-013, cerrado), y gitleaks revisa cada integración en el CI. Lo que halló la auditoría del 17-nov está cerrado: XSS en el portal (DEF-051), panel de Traccar público (DEF-055), login del panel sin límite (DEF-056) y credencial QR en claro (se muestra una vez y solo se guarda su hash, versión 16.0.1.8.0). En contra: el segundo factor del panel es opcional (imponerlo exige correo saliente) y en el homelab dos choferes de demostración tienen su usuario como contraseña (DEF-092, abierto) |
 | | Integridad | Parcial | Restricciones únicas (también nombre del bus), `@api.constrains` en quejas, paradas, color y posiciones; duplicados concurrentes sin error (DEF-019); posiciones de buses sin turno descartadas (DEF-017). Corregido en la segunda auditoría: la carrera que perdía un SOS en cola (DEF-052), las posiciones guardadas sin señal al cerrar el turno (DEF-058) y la purga en una instalación nueva (DEF-053) |
 | | No repudio | No evaluado | |
 | | Responsabilidad (accountability) | No evaluado | Odoo guarda autor y fecha de cada registro; no se evaluó como control |
@@ -35,9 +35,9 @@ Ocho características y sus subcaracterísticas.
 | | Reusabilidad | Parcial | `RateLimiter`, `TtlCache` y `geo` compartidos entre portal y quejas |
 | | Analizabilidad | Parcial | Bitácora y pruebas con nombres descriptivos; flake8 con todas las reglas en el CI y chequeo de traducciones; SonarQube con Quality Gate aprobado y 0 bugs (`16-sonarqube.md`); sin pylint-odoo |
 | | Modificabilidad | Cumple | Umbrales, marca, mapa y retención se cambian en Ajustes; cobertura de 94,3 % en Python al 23-nov (78,4 % en todo el código según SonarQube) protege los cambios |
-| | Capacidad de ser probado | Cumple | 544 + 167 pruebas, 47 casos en vivo y la auditoría; los límites en memoria exigen reiniciar para medir |
+| | Capacidad de ser probado | Cumple | 639 + 197 pruebas, 47 casos en vivo y la auditoría; los límites en memoria exigen reiniciar para medir |
 | Portabilidad | Adaptabilidad | Parcial | Configurable por Ajustes e idiomas por diccionario |
-| | Instalabilidad | Parcial | `docker compose up` y `scripts/init-prod.sh`, repetidos desde cero; pero en producción la base local no vuelve a arrancar tras un `down` y `up -d` (DEF-054) y nunca se instaló en un servidor Linux con Let's Encrypt |
+| | Instalabilidad | Parcial | `docker compose up` y `scripts/init-prod.sh`, repetidos desde cero; la base de producción vuelve a arrancar tras un `down` y `up -d` (DEF-054, cerrado); instalado en el homelab (Linux) detrás del túnel de Cloudflare, pero nunca con Let's Encrypt |
 | | Capacidad de reemplazo | No evaluado | |
 
 **Resumen:** de 31 subcaracterísticas, 19 parcial, 7 cumple, 5 no evaluado.
@@ -66,17 +66,17 @@ Los 30 procesos de la norma (2017), agrupados como en ella.
 | | Aseguramiento de la calidad | Parcial | Política y pruebas; sin evaluación independiente |
 | Técnicos | Análisis del negocio o la misión | Parcial | Fase 0; sin estudio de uso de pasajeros |
 | | Definición de necesidades de los interesados | Parcial | Respuestas del cliente; sin entrevistas a pasajeros ni choferes |
-| | Definición de requisitos | Parcial | `docs/arquitectura/PLAN.md`; sin especificación formal ni trazabilidad a pruebas |
+| | Definición de requisitos | Parcial | `docs/arquitectura/REQUISITOS.md`, con criterio de aceptación y prueba por requisito; sin aprobación de la universidad |
 | | Definición de la arquitectura | Cumple | Esquema del README y decisiones del plan |
 | | Definición del diseño | Cumple | `docs/diseno/DISENO.md`, modelos y vistas |
 | | Análisis del sistema | Parcial | Volumen estimado de posiciones; capacidad medida solo en un proceso |
 | | Implementación | Cumple | Módulo `bus_tracking` |
 | | Integración | Cumple | Celular simulado, Traccar, webhook y Odoo probados de punta a punta |
-| | Verificación | Cumple | 150 pruebas, 42 casos en vivo, auditoría y cobertura |
+| | Verificación | Cumple | 639 pruebas de Odoo, 197 de la tableta, 47 casos en vivo, auditoría de 1 000 peticiones y cobertura |
 | | Transición | Parcial | Demostración desplegada en un homelab con despliegue continuo desde `main` (21-nov-2026); la jornada real con tabletas (fase 46) está pendiente |
 | | Validación | Parcial | Sin celular real ni usuarios reales |
 | | Operación | Parcial | `docs/guias/PRODUCCION.md` y `docs/guias/GUIA-CHOFER.md`; sin operación real |
-| | Mantenimiento | Parcial | Actualización documentada; sin versionado semántico |
+| | Mantenimiento | Parcial | Actualización documentada; etiquetas semánticas (`v1.0.0`, `v1.0.1`) y versión del módulo con migraciones; sin un registro de cambios por versión |
 | | Disposición | No aplica | |
 
 **Resumen:** de 30 procesos, 3 no aplica, 14 parcial, 13 cumple.
@@ -105,7 +105,7 @@ Autoevaluación contra las 22 áreas de proceso. **No es una evaluación SCAMPI.
 | 3 | IPM, gestión integrada del proyecto | Parcial | |
 | 3 | RSKM, gestión de riesgos | Parcial | Riesgos listados sin plan de mitigación |
 | 3 | DAR, análisis de decisiones y resolución | Parcial | Decisiones registradas sin método formal |
-| 4 | OPP, desempeño del proceso | Parcial | Primera línea base de métricas (28-oct); sin histórico |
+| 4 | OPP, desempeño del proceso | Parcial | Corridas completas medidas el 28-oct y el 23-nov; sin serie histórica ni límites de control |
 | 4 | QPM, gestión cuantitativa | No cumple | |
 | 5 | OID, innovación y despliegue | No cumple | |
 | 5 | CAR, análisis causal y resolución | Parcial | Pareto e Ishikawa de esta carpeta |
@@ -128,9 +128,9 @@ Autoevaluación contra las 22 áreas de proceso. **No es una evaluación SCAMPI.
 
 ## 5. Qué hace falta para subir de nivel
 
-1. Cerrar DEF-013 (push del historial limpio y cambio de la contraseña) y agregar una revisión de secretos en el CI (Confidencialidad).
+1. Cerrar DEF-092 y hacer obligatorio el segundo factor del panel, que exige configurar el correo saliente (Confidencialidad).
 2. Medir uso de CPU y memoria, y repetir la carga con varios procesos (Eficiencia).
 3. Probar un celular y un Traccar reales y hacer pruebas de usabilidad con pasajeros (Validación, Usabilidad, Compatibilidad).
-4. Sumar pylint-odoo y SonarQube al flake8 que ya corre en el CI (Analizabilidad).
+4. Sumar pylint-odoo al CI y correr SonarQube en cada integración; hoy se corrió a mano el 5-nov (Analizabilidad).
 5. Pedir a la universidad que confirme los requisitos y apruebe cada cambio, y nombrar a una persona de QA independiente (REQM y PPQA de CMMI).
-6. Plan de mitigación de riesgos (RSKM) y versionado semántico con notas de versión (Mantenimiento).
+6. Plan de mitigación de riesgos (RSKM) y un registro de cambios por versión (Mantenimiento).
