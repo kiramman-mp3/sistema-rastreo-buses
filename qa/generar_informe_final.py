@@ -18,7 +18,7 @@ from informe_lib import H1, H2, Report, bullets, figure, fmt, p, pct, table, tho
 
 DOCS = os.path.abspath(os.path.join(OUT, os.pardir))
 SALIDA = sys.argv[1] if len(sys.argv) > 1 else os.path.join(DOCS, 'Informe_final_proyecto_rastreo_buses.pdf')
-FECHA = '5-nov-2026'
+FECHA = '23-nov-2026'  # last full run of qa/ejecutar_todo.py (docs/calidad/evidencias/)
 
 
 def read_json(*parts):
@@ -50,7 +50,7 @@ add = E.extend
 
 add([p('<b>Proyecto final integrador: Gestión de Calidad del Software</b>', H1),
      p('<b>Sistema de rastreo de buses de la UTA (Odoo 16 + Traccar): evaluación del cumplimiento de rutas y de la calidad del sistema</b>', H2),
-     p('Autores: Rodríguez Núñez Johan Gabriel y Manzano Bahamonde José Gabriel. Docente: Ing. Alex Javier Maigua Quinteros, Mg. Fecha de las evidencias: %s.' % FECHA)])
+     p('Autores: López Guerrero Alexis Eduardo, Manzano Bahamonde José Gabriel, Rodríguez Núñez Johan Gabriel y Vayas Trujillo Juan Pablo. Docente: Ing. Alex Javier Maigua Quinteros, Mg. Fecha de las evidencias: %s.' % FECHA)])
 
 add([p('<b>1. Resumen</b>', H2),
      p('El sistema no se limita a mostrar un bus en un mapa: registra recorridos con horario previsto y real, evalúa cada parada y cada recorrido con reglas explícitas, calcula '
