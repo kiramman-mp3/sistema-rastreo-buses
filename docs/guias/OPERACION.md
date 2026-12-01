@@ -8,10 +8,10 @@ Lo marcado como **propuesta** es un valor razonable para empezar: la universidad
 
 ```bash
 curl -s https://<DOMAIN>/bus_tracking/health
-# {"status": "ok", "version": "16.0.1.3.0"}
+# {"status": "ok"}
 ```
 
-`status` es `ok` (200) o `stale` (503, ningún bus ha reportado en el plazo de *Ajustes*); `version` es la del módulo instalado. Anótala en cada despliegue (sección 5). Con `-u bus_tracking` la versión sube sola si el módulo la cambió.
+`status` es `ok` (200) o `stale` (503, ningún bus ha reportado en el plazo de *Ajustes*). La versión del módulo solo aparece para el personal con sesión iniciada: abre la misma dirección en el navegador con la sesión de Odoo y verás, por ejemplo, `{"status": "ok", "version": "16.0.1.11.0"}`. Desde fuera no se muestra, para no decirle a nadie qué fallos conocidos tiene la versión instalada. Anótala en cada despliegue (sección 5). Con `-u bus_tracking` la versión sube sola si el módulo la cambió.
 
 ## 2. Quién vigila el SOS
 

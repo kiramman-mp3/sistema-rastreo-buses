@@ -38,7 +38,7 @@ El nombre, el logo y los colores institucionales son de la universidad. Este pro
 - **Logo**: el ícono de la marca está en `addons/bus_tracking/views/landing_templates.xml`, en la plantilla `brand_mark` (un SVG que se reutiliza en la landing, el portal y el ingreso). Se reemplaza por el SVG de la universidad.
 - **Colores**: las variables `--bus-*` en `addons/bus_tracking/static/src/css/brand.css`, y las del panel en `static/src/scss/primary_variables.scss`.
 - **Fotos**: las tres fotos actuales (`static/img/hero-paradero.jpg`, `lluvia-paradero.jpg`, `conductor.jpg`) son de Unsplash y **no son de Ambato**: la de la portada muestra un paradero de otra ciudad con un letrero en portugués. Se reemplazan por fotos propias de los buses y paradas de la universidad, con el mismo nombre de archivo (o cambiando la ruta en las plantillas). Quien aparezca en una foto debe haber dado su autorización.
-- **Textos**: la landing está en `views/landing_templates.xml`; el portal y el formulario, en `controllers/portal_i18n.py` (español e inglés).
+- **Textos**: la landing está en `views/landing_templates.xml`; el portal y el formulario, en `models/portal_i18n.py` (español e inglés).
 - **Política de privacidad**: el aviso del formulario es genérico. Antes de publicarlo, el área legal o el delegado de protección de datos de la universidad debe revisarlo frente a la Ley Orgánica de Protección de Datos Personales de Ecuador (yo no soy fuente legal). El enlace de **Privacy policy link** permite apuntar a la política oficial.
 
 ## Cosas a revisar con los datos reales de la universidad
