@@ -8,7 +8,8 @@ param (
     [string]$HostAlias = "homelab",
     [string]$Remote = "backups/buses",
     [string]$Dest = (Join-Path $env:USERPROFILE "Respaldos\buses-homelab"),
-    [int]$KeepDays = 60
+    # 14 días, como el servidor y como promete la página pública de privacidad (models/privacy_text.py).
+    [int]$KeepDays = 14
 )
 
 $ErrorActionPreference = "Stop"

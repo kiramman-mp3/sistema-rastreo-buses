@@ -61,7 +61,7 @@ Desde el 30-nov-2026 hay dos copias:
 | Copia | Dónde | Cuándo | Retención |
 |---|---|---|---|
 | En el servidor | `~/backups/buses/<fecha>/` (`odoo.dump`, `traccar.dump`, `filestore.tgz`, `SHA256SUMS`) | Cada día a las 03:00 (cron: `~/apps/buses/backup.sh`) y antes de cada actualización del módulo (`<fecha>-pre-deploy-<commit>`) | 14 días |
-| Fuera del equipo | `%USERPROFILE%\Respaldos\buses-homelab\` en el PC del autor | Tarea programada de Windows «Respaldos buses homelab»: cada día a las 09:00 y al iniciar sesión, con [`scripts/pull-homelab-backups.ps1`](../../scripts/pull-homelab-backups.ps1) | 60 días |
+| Fuera del equipo | `%USERPROFILE%\Respaldos\buses-homelab\` en el PC del autor | Tarea programada de Windows «Respaldos buses homelab»: cada día a las 09:00 y al iniciar sesión, con [`scripts/pull-homelab-backups.ps1`](../../scripts/pull-homelab-backups.ps1) | 14 días (lo que promete la página pública de privacidad) |
 
 `~/apps/buses/backup.sh` adapta [`scripts/backup.sh`](../../scripts/backup.sh) (pensado para `docker-compose.prod.yml` y `.env.prod`) a los contenedores `buses-db` y `buses-odoo`. Comprueba que cada volcado se pueda leer con `pg_restore --list` y escribe en `<fecha>.partial` hasta terminar, así que una carpeta sin ese sufijo es un respaldo completo. El script del PC solo baja carpetas terminadas y comprueba las sumas SHA-256.
 
