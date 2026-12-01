@@ -358,6 +358,8 @@ La segunda auditoría (17-nov-2026) concluyó que el sistema aún **no está lis
 - [x] Corrección del error de zoom al salir del mapa en vivo (DEF-090)
 - [x] Revisión de seguridad: lo que una sesión de chofer puede llamar por RPC y contraseñas aleatorias para los choferes de demostración en `scripts/demo_reportes.py` (DEF-091 y DEF-092)
 - [ ] Aplicar DEF-092 en el homelab: el 30-nov `chofer3` y `chofer4` seguían entrando con su usuario como contraseña
+- [x] Respaldo diario del homelab con copia en un PC, y respaldo de la base antes de cada actualización del módulo
+- [x] Límites de intentos por visitante detrás del túnel de Cloudflare (Odoo recibe la IP real)
 - [ ] Multas según el reglamento interno de una empresa real (fuera del alcance: el sistema es una demostración)
 - [ ] Fase 46: jornada real con tabletas, Supabase y VM Linux
 - [ ] Revisión del kichwa por una persona hablante
