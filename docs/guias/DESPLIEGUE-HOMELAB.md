@@ -84,7 +84,7 @@ La base del homelab tiene datos reales (una línea, dos buses) y, desde el 21-no
 ssh homelab 'docker exec -i buses-odoo sh -c "odoo shell -d buses --no-http --db_host db --db_user odoo --db_password \"\$PASSWORD\" --log-level=error"' < scripts/demo_reportes.py
 ```
 
-Repetirlo agrega viajes en días anteriores y no duplica los de un día que ya tiene. Cada chofer de demostración recibe una contraseña aleatoria que el script muestra **una sola vez** al final (guárdala en un gestor de contraseñas). Hasta el 23-nov-2026 el script les ponía su usuario como contraseña (DEF-092); si encuentra un chofer así, le da una nueva.
+En la base del homelab, el 30-nov-2026 solo existían `chofer3` y `chofer4` (`chofer1` y `chofer2` no están). Repetirlo agrega viajes en días anteriores y no duplica los de un día que ya tiene. Cada chofer de demostración recibe una contraseña aleatoria que el script muestra **una sola vez** al final (guárdala en un gestor de contraseñas). Hasta el 23-nov-2026 el script les ponía su usuario como contraseña (DEF-092); si encuentra un chofer así, le da una nueva.
 
 Para cambiar solo las contraseñas de los choferes de demostración, sin agregar viajes:
 

@@ -1600,3 +1600,40 @@ Resolución de incidencias reportadas en campo donde los teléfonos conectados n
 - La copia del PC depende de que esté encendido.
 - La copia publicada en Notion (21-nov) no recoge estos cambios.
 - Fase 46, revisión del kichwa y pruebas de usabilidad siguen abiertas.
+
+## 2026-11-30: v1.0.1 en main, despliegue y revisión completa de la documentación
+
+### Qué se hizo
+
+- Pedido del usuario: pasar todo a `main`, crear la etiqueta de la versión y desplegar. Se subió `develop`, se esperó el CI y se integró en `main` con `--no-ff`. Etiqueta anotada **`v1.0.1`** sobre `d83bdb2`: es un parche, porque desde `v1.0.0` solo hay la corrección de acceso por RPC (DEF-091), documentación y scripts de operación. El módulo sigue en `16.0.1.11.0` y la tableta en `1.4.1`. No se creó release en GitHub porque no hay APK nuevo.
+- El cron del homelab empezó el despliegue solo (21:10) al ver el push; la llamada manual a `deploy.sh buses` salió sin hacer nada por el `flock`. Como no cambió `addons/`, no hubo actualización del módulo ni respaldo previo.
+- Pedido del usuario: revisar toda la documentación. Se revisaron los enlaces, las rutas citadas, los catálogos, las versiones y las cifras contra el código, git y el servidor. Se corrigieron:
+  - `scripts/README.md`: faltaban 6 scripts; describía `backup.sh` como un `.sql.gz` y `restore.sh` con un uso que no existe.
+  - `qa/README.md`: faltaban 6 archivos; describía `auditoria.py` como análisis estático (son 1 000 peticiones aleatorias); el rango de defectos y el comando del PDF eran viejos.
+  - `10-evidencias-y-reproduccion.md`: cifras del 28-oct (150 pruebas, 42 casos), SonarQube como pendiente y el informe histórico como el que se genera.
+  - `OPERACION.md`: el ejemplo de `/bus_tracking/health` mostraba la versión, que desde fuera no se muestra.
+  - `PERSONALIZACION.md`: `portal_i18n.py` está en `models/`, no en `controllers/`.
+  - `README.md` y `ROADMAP.md`: la demo decía `v1.0.0`; el uso de `restore.sh` estaba mal; el despliegue no mencionaba los respaldos.
+  - `ARQUITECTURA-Y-DATOS.md`, `DESPLIEGUE-HOMELAB.md` (solo existen `chofer3` y `chofer4` en el servidor) y el índice de calidad (faltaba `12-validacion-ux.md`).
+- Nuevo `qa/revisar_docs.py` (rama `chore/revisar-docs`): falla si un enlace apunta a un archivo que no existe o si un catálogo no menciona un script o un documento.
+
+### Qué se verificó
+
+| Prueba | Resultado |
+|---|---|
+| CI de `develop` antes de integrar y de `main` después | 4 de 4 jobs en verde en cada uno |
+| Despliegue de `d83bdb2` en el homelab | `listo en d83bdb2` a los 2 minutos; sin `FAILED-buses` |
+| Sitio después del despliegue | `/`, `/web/login`, `/rutas`, `/quejas` y `/web/health` 200; `/web/database/manager` y el webhook 404; Odoo sin errores y con la IP real del visitante |
+| Enlaces relativos de los 52 archivos Markdown | Ninguno roto |
+| `python -X utf8 qa/revisar_docs.py` después de las correcciones | 0 problemas |
+
+### Problemas encontrados
+
+- Las rutas que citan los documentos históricos (bitácora y planes cerrados) apuntan a archivos retirados, como los de Grafana; se dejaron así porque cuentan lo que había. Por eso `revisar_docs.py` solo revisa enlaces, no las rutas citadas en el texto.
+- Al cambiar de rama antes de integrar la anterior, `scripts/README.md` volvió a la versión vieja en el disco; se integró primero la rama de documentación.
+
+### Pendiente o sin confirmar
+
+- DEF-092 sigue abierto en el servidor (decisión del usuario).
+- Notion queda para más adelante (decisión del usuario).
+- `revisar_docs.py` no corre en el CI todavía.

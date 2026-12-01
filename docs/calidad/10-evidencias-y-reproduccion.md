@@ -6,14 +6,14 @@ Por cada versión candidata a pasar a `main` se conservan estos artefactos (los 
 
 | N.º | Evidencia | Archivo | Qué demuestra |
 |---|---|---|---|
-| 1 | Registro de las pruebas de Odoo | `evidencias/odoo_test.log` | 150 pruebas, 0 fallos, tiempo de cada una |
+| 1 | Registro de las pruebas de Odoo | `evidencias/odoo_test.log` | Todas las pruebas del módulo (639 en la corrida del 23-nov), con 0 fallos y el tiempo de cada una |
 | 2 | Cobertura de código | `evidencias/cobertura.txt`, `evidencias/coverage.json` | Sentencias y ramas cubiertas por archivo |
-| 3 | Resultado de la suite en vivo | `evidencias/suite.json`, `evidencias/suite.log` | 42 casos con entrada, resultado, mensaje, estado y tiempo |
+| 3 | Resultado de la suite en vivo | `evidencias/suite.json`, `evidencias/suite.log` | Cada caso (47 el 23-nov) con entrada, resultado, mensaje, estado y tiempo |
 | 4 | Resultado de la auditoría aleatoria | `evidencias/auditoria.json`, `evidencias/auditoria.log` | 1000 peticiones con semilla fija, errores por causa y tiempos |
 | 5 | Métricas y estado de los datos | `evidencias/metricas.json`, `evidencias/metricas.log` | Error, tiempos, cobertura, líneas de código y consultas SQL |
 | 6 | Registro de defectos | `05-registro-de-defectos.md` | Defectos con causa raíz y estado |
-| 7 | Reporte de análisis estático | (pendiente) | SonarQube, flake8 y pylint-odoo: aún no están configurados |
-| 8 | Informe técnico | `Informe_calidad_rastreo_buses.pdf` | Resumen firmado para el curso |
+| 7 | Reporte de análisis estático | `16-sonarqube.md`; flake8 en el CI | SonarQube (corrido a mano el 5-nov) y flake8 en cada push; pylint-odoo no está configurado |
+| 8 | Informe técnico | `Informe_final_proyecto_rastreo_buses.pdf` (vigente) e `Informe_calidad_rastreo_buses.pdf` (28-oct, histórico) | Resumen para el curso |
 
 Las figuras de los informes están en `figuras/`.
 
@@ -46,7 +46,7 @@ cp .env.example .env                       # una sola vez; sin .env se usan los 
 python -X utf8 qa/ejecutar_todo.py         # todo (también: sh qa/ejecutar_todo.sh)
 python -X utf8 qa/ejecutar_todo.py suite   # un solo paso: odoo, suite, auditoria o metricas
 python -X utf8 qa/generar_docs.py          # documentos 03, 04, 05, 07 y las figuras
-python -X utf8 qa/generar_informe.py       # informe en PDF
+python -X utf8 qa/generar_informe_final.py # informe final en PDF (necesita reportlab y matplotlib)
 python -X utf8 qa/ejecutar_todo.py --limpiar   # elimina qa-odoo y las bases de pruebas
 ```
 
@@ -59,13 +59,13 @@ Variables útiles: `QA_BASE`, `QA_DB`, `QA_ADMIN_LOGIN`, `QA_ADMIN_PASSWORD` y `
 | Script | Función |
 |---|---|
 | `qa/common.py` | Conexión XML-RPC, datos de prueba (ruta, 45 buses, secreto), estadísticas y consultas SQL |
-| `qa/qa_suite.py` | 42 casos en vivo (F, E, P y U) |
+| `qa/qa_suite.py` | 47 casos en vivo (F, E, P y U) |
 | `qa/auditoria.py` | 1000 peticiones aleatorias sobre 15 áreas, semilla 20261028 |
 | `qa/metricas.py` | Métricas desde las evidencias, cobertura de rutas, líneas de código y consultas SQL |
 | `qa/ejecutar_todo.sh` | Reinicia el servidor y ejecuta suite, auditoría y métricas |
 | `qa/datos_calidad.py` | Defectos y problemas de la bitácora clasificados |
 | `qa/generar_docs.py` | Documentos 03, 04, 05 y 07 y las figuras |
-| `qa/graficos.py`, `qa/informe_lib.py`, `qa/generar_informe.py` | Figuras y PDF del informe |
+| `qa/graficos.py`, `qa/informe_lib.py`, `qa/generar_informe_final.py` | Figuras y PDF del informe final (`qa/generar_informe.py` es el del 28-oct, histórico) |
 
 ## 6. Advertencias aprendidas
 
