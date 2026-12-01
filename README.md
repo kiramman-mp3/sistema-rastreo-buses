@@ -15,7 +15,7 @@
 Se hizo como proyecto de la universidad: un sistema de transporte con indicadores de servicio, gestión de calidad documentada (ISO 25010, Pareto, Ishikawa, PDCA) y despliegue real en un homelab, con despliegue continuo desde `main` (antes se usó una VM de Azure).
 
 > [!TIP]
-> Demo pública (versión `v1.0.0`): <https://buses.madebyjohan.xyz>. Para correrlo en local: `cp .env.example .env && docker compose up -d` y abrir <http://localhost:8069>.
+> Demo pública (versión `v1.0.1`): <https://buses.madebyjohan.xyz>. Para correrlo en local: `cp .env.example .env && docker compose up -d` y abrir <http://localhost:8069>.
 >
 > Documentación completa y ordenada en Notion: <https://youthful-postage-ee8.notion.site/Sistema-de-rastreo-de-buses-UTA-documentaci-n-420c4ab8616d81bbb7e7d230d5a783db>.
 
@@ -227,7 +227,7 @@ curl "http://localhost:5055/?id=<identificador>&lat=-1.24&lon=-78.62&speed=10"
 | `npm run eas:android` | Compila el APK de producción en EAS |
 | `sh qa/ejecutar_todo.sh` | Pruebas en vivo y auditoría de calidad |
 | `python -X utf8 qa/generar_docs.py` | Regenera los documentos de `docs/calidad/` |
-| `./scripts/backup.sh` / `./scripts/restore.sh <archivo>` | Respaldo y restauración de las bases |
+| `./scripts/backup.sh` / `./scripts/restore.sh backups/<fecha> --target-db buses_check` | Respaldo y prueba de restauración en otra base (con `--yes` reemplaza las de producción) |
 | `docker compose exec -T odoo odoo shell -d buses --no-http --db_host db --db_user odoo --db_password odoo < scripts/demo_reportes.py` | Agrega 21 días de viajes simulados, multas y quejas para mostrar reportes (no toca datos reales) |
 
 Después de las pruebas de Odoo, borra la base de prueba (`docker compose exec -T db dropdb -U odoo buses_test`): con dos bases, las páginas públicas fallan.
@@ -236,7 +236,7 @@ Después de las pruebas de Odoo, borra la base de prueba (`docker compose exec -
 
 ## ☁️ Despliegue
 
-La demo corre desde el 21-nov-2026 en un homelab: Docker Compose (basado en `docker-compose.prod.yml`, con Postgres 17 local), Caddy sirviendo HTTP y un túnel de Cloudflare que pone el HTTPS. Un cron del servidor revisa `main` cada 5 minutos, reconstruye los contenedores, actualiza el módulo si cambió `addons/`, comprueba que `/web/login` responda y vuelve al commit anterior si no. **Integrar en `main` equivale a publicar.** Los detalles, los respaldos y la operación están en `docs/guias/DESPLIEGUE-HOMELAB.md`.
+La demo corre desde el 21-nov-2026 en un homelab: Docker Compose (basado en `docker-compose.prod.yml`, con Postgres 17 local), Caddy sirviendo HTTP y un túnel de Cloudflare que pone el HTTPS. Un cron del servidor revisa `main` cada 5 minutos, reconstruye los contenedores, actualiza el módulo si cambió `addons/` (respaldando antes la base), comprueba que `/web/login` responda y, si no, vuelve al commit anterior y a la base respaldada. Hay respaldo diario con copia a un PC. **Integrar en `main` equivale a publicar.** Los detalles, los respaldos y la operación están en `docs/guias/DESPLIEGUE-HOMELAB.md`.
 
 Para un servidor con IP pública (el despliegue que se usó antes en una VM de Azure) se usa `docker-compose.prod.yml`; la guía completa está en `docs/guias/PRODUCCION.md`.
 
@@ -353,6 +353,7 @@ La segunda auditoría (17-nov-2026) concluyó que el sistema aún **no está lis
 - [x] Control de multas con evidencia, kanban y descargo del chofer
 - [x] Multas tratadas como reales en la demostración (sin aviso ni interruptor de demostración)
 - [x] Release `v1.0.0` con el APK y el IPA 1.4.1, y CI en verde
+- [x] Etiqueta `v1.0.1` (30-nov): acceso por RPC limitado y operación del homelab; misma app 1.4.1, sin release nueva
 - [x] Despliegue en un homelab con túnel de Cloudflare y despliegue continuo desde `main`
 - [x] Datos de demostración para los reportes (`scripts/demo_reportes.py`)
 - [x] Corrección del error de zoom al salir del mapa en vivo (DEF-090)
