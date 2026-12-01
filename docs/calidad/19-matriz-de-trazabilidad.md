@@ -16,7 +16,7 @@ que no está en el repositorio (el celular real, la confirmación del docente) s
 | 7 | Métricas e indicadores (8 de transporte, 4 de software) | Doce indicadores con fórmula, fuente, unidad, consulta, umbrales, estado e interpretación | `docs/calidad/14-metricas-de-transporte.md` (generado del código), `tests/test_kpi.py` | Hecho |
 | 8 | Dashboard y reportes | Alternativa A del PDF: tablero dentro de Odoo (8 pestañas, con la consulta SQL de cada cifra en «Fórmulas»), reporte de operación en PDF y reportes de alertas con pivote y gráfico. Grafana, que se usó como complemento, se retiró el 17-nov-2026 (versión 16.0.1.9.0) | `tests/test_dashboard.py`, `tests/test_report.py`, `docs/calidad/evidencias/tablero-odoo/`, `docs/capturas/panel-reportes.png`, `docs/capturas/reporte-pdf.png` | Hecho |
 | 9 | Pruebas y calidad (matriz, ISO/IEC 25010, SonarQube, rendimiento) | 639 pruebas de Odoo, 197 de Jest, suite en vivo, auditoría; SonarQube con Quality Gate; rendimiento por volumen | `docs/calidad/03`, `04`, `09`, `16-sonarqube.md`, `17-rendimiento-por-volumen.md` | Hecho |
-| 10 | Problemas y mejora continua | 93 defectos con causa raíz (92 cerrados; DEF-079 abierto); Ishikawa, Pareto y cinco ciclos PDCA con antes y después | `05`, `07`, `08`, `18-mejora-continua-pdca.md` | Hecho |
+| 10 | Problemas y mejora continua | 96 defectos con causa raíz (94 cerrados; DEF-079 y DEF-092 abiertos); Ishikawa, Pareto y seis ciclos PDCA con antes y después | `05`, `07`, `08`, `18-mejora-continua-pdca.md` | Hecho |
 
 ## 2. Entregables finales
 
@@ -58,7 +58,7 @@ Cada pregunta del PDF (§6) con su pantalla está en `docs/academico/GUION_DEFEN
 |---|---|
 | No basta instalar Odoo, Traccar y Cloudflare ni ver un vehículo en un mapa | Hay recorridos, reglas, indicadores, tableros, pruebas y análisis de calidad |
 | Administrar múltiples rutas, registrar historial, evaluar cumplimiento, métricas verificables | Cuatro rutas, `bus.trip` e historial, reglas §1.1, consulta SQL junto a cada indicador |
-| Aplicar pruebas, identificar defectos y demostrar mejoras | 639 + 197 pruebas, 93 defectos (92 cerrados), PDCA con antes y después |
+| Aplicar pruebas, identificar defectos y demostrar mejoras | 639 + 197 pruebas, 96 defectos (94 cerrados), PDCA con antes y después |
 | **No dashboards estáticos, ni datos ficticios como reales, ni métricas incomprobables** | Cada cifra es una consulta; los simulados llevan `simulated` y se filtran; las pruebas comparan el tablero y el PDF con las fórmulas |
 
 ## 6. Lo que queda pendiente

@@ -95,7 +95,7 @@ for key, label in names:
 add(table(rows, [0.28] + [0.18] * 4, align_center=(1, 2, 3, 4), caption='p95 (ms) por escenario de volumen'))
 
 add([p('<b>6. Defectos y mejora continua</b>', H2),
-     p('Se registraron %d defectos (%d cerrados), cada uno con su causa raíz y la prueba que lo protege. Los de la etapa de la rúbrica (DEF-039 a DEF-048) y los de la revisión de seguridad (DEF-091 y DEF-092) se analizan con Ishikawa, Pareto y cinco ciclos PDCA en '
+     p('Se registraron %d defectos (%d cerrados), cada uno con su causa raíz y la prueba que lo protege. Los de la etapa de la rúbrica (DEF-039 a DEF-048), los de la revisión de seguridad (DEF-091 y DEF-092) y los de la revisión del homelab (DEF-094 a DEF-096) se analizan con Ishikawa, Pareto y seis ciclos PDCA en '
        '<i>18-mejora-continua-pdca.md</i>.' % (len(dq.DEFECTOS), sum(1 for d in dq.DEFECTOS if d[7] == 'Cerrado')))])
 categorias = Counter(d[6] for d in dq.DEFECTOS)
 total = sum(categorias.values())
@@ -111,7 +111,8 @@ nuevos = [list(d[:1]) + [d[3], d[6]] for d in dq.DEFECTOS if d[0] >= 'DEF-039']
 add(table([['ID', 'Defecto', 'Categoría']] + nuevos, [0.1, 0.68, 0.22], caption='Defectos de la etapa del proyecto final'))
 add([p('<b>Ciclos PDCA.</b> (1) Análisis estático: 16 bugs y 12 vulnerabilidades a 0. (2) Acceso a Grafana: el token de 5 minutos dejaba el tablero sin datos (Grafana se retiró el 17-nov; lo reemplaza el reporte en PDF). '
        '(3) Cobertura mal medida (20,4 %) corregida a 78,4 %. (4) Rendimiento por volumen verificado hasta un millón de posiciones sin superar la meta. '
-       '(5) Lo que una sesión de chofer puede llamar por RPC: 8 de 13 pruebas fallaban; ahora pasan todas y los choferes de demostración tienen contraseñas aleatorias.')])
+       '(5) Lo que una sesión de chofer puede llamar por RPC: 8 de 13 pruebas fallaban; ahora pasan todas; el script de demostración da contraseñas aleatorias, pero en el homelab dos choferes seguían con la débil (DEF-092, reabierto el 30-nov). '
+       '(6) Preparación del homelab para producción: Odoo pasa a ver la IP real del visitante, hay respaldo diario con copia fuera del equipo y restauración probada, y un despliegue fallido devuelve la base al respaldo previo.')])
 
 add([p('<b>7. Qué falta</b>', H2)])
 add(bullets([

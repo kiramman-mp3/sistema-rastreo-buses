@@ -28,7 +28,9 @@ Terceros: el servidor donde se instala el sistema; el proveedor de teselas del m
 
 ## Copias de seguridad
 
-`scripts/backup.sh` conserva copias `BACKUP_KEEP_DAYS` días (14 por defecto). Un dato borrado puede seguir en las copias hasta entonces; la página pública lo dice.
+`scripts/backup.sh` conserva copias `BACKUP_KEEP_DAYS` días (14 por defecto). Un dato borrado puede seguir en las copias hasta entonces; la página pública lo dice (`BACKUP_DAYS` en `models/privacy_text.py`).
+
+En el homelab hay dos copias, las dos de 14 días: la del servidor (`~/backups/buses/`) y la que un PC baja con `scripts/pull-homelab-backups.ps1`. Si se cambia la retención de una de ellas, hay que cambiar también `BACKUP_DAYS`, porque es lo que se promete en la página pública. Los respaldos de antes de desplegar (`*-pre-deploy-*`) siguen la misma regla.
 
 ## Atender un pedido de derechos
 
