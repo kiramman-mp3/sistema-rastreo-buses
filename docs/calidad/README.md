@@ -19,6 +19,7 @@ Regla del proyecto: **cada vez que se pruebe, se mida o se corrija algo relacion
 | [09-cumplimiento-iso.md](09-cumplimiento-iso.md) | ISO/IEC 25010, ISO/IEC/IEEE 12207, CMMI e ISO/IEC/IEEE 29119-3 |
 | [10-evidencias-y-reproduccion.md](10-evidencias-y-reproduccion.md) | Evidencias por entrega, lista de comprobación y cómo repetir todo |
 | [11-elementos-acs.md](11-elementos-acs.md) | Elementos del ACS que existen y que faltan, y mejoras futuras |
+| [12-validacion-ux.md](12-validacion-ux.md) | Protocolo de evaluación heurística y de usabilidad con personas (pendiente de aplicar) |
 | [13-recorridos-de-prueba.md](13-recorridos-de-prueba.md) | 12 recorridos simulados: lo esperado contra lo detectado |
 | [14-metricas-de-transporte.md](14-metricas-de-transporte.md) | Los 12 indicadores con fórmula, fuente, umbrales, SQL y resultado *(generado de `scripts/doc_metricas.py`)* |
 | [16-sonarqube.md](16-sonarqube.md) | SonarQube: antes y después, interpretación |
