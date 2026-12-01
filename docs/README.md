@@ -170,7 +170,16 @@ Para registrar un defecto se agrega su tupla al final de `DEFECTOS` en `qa/datos
 | Algo cambia en el servidor del homelab | `guias/DESPLIEGUE-HOMELAB.md` (incluye la fecha en que se tomaron los datos y *Lo que no está resuelto*) |
 | Un script nuevo | `scripts/README.md` y, si cambia la estructura, el árbol del `README.md` de la raíz |
 | Un endpoint, una migración o una regla de negocio | Las tablas del `README.md` de la raíz y el documento técnico del área |
+| Una versión nueva (etiqueta) | El aviso de la demo y el roadmap del `README.md` de la raíz, la línea de estado y la fila de la etapa en `arquitectura/ROADMAP.md`, y la bitácora |
 | La retención de datos o de respaldos | `diseno/PRIVACIDAD.md` y `BACKUP_DAYS` en `addons/bus_tracking/models/privacy_text.py`, que es lo que promete la página pública |
+
+### Revisión antes de integrar
+
+```bash
+python -X utf8 qa/revisar_docs.py   # enlaces rotos y catálogos incompletos (scripts/, qa/, docs/)
+```
+
+El script no puede revisar lo que se escribe a mano: cifras, fechas, versiones y descripciones de lo que hace cada pieza. Eso se compara con el código, con git y con el servidor, en especial al publicar una versión: el aviso de la demo del `README.md` de la raíz, la línea de estado del ROADMAP y una entrada en la bitácora.
 
 ### Cifras repetidas a mano
 
