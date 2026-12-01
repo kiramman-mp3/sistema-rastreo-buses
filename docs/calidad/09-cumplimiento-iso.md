@@ -87,7 +87,7 @@ Autoevaluación contra las 22 áreas de proceso. **No es una evaluación SCAMPI.
 
 | Nivel | Área de proceso | Valoración | Evidencia |
 |---|---|---|---|
-| 2 | REQM, gestión de requisitos | Parcial | Decisiones del cliente en el plan; sin matriz requisito-prueba |
+| 2 | REQM, gestión de requisitos | Parcial | Cada requisito tiene criterio de aceptación y prueba (`docs/arquitectura/REQUISITOS.md`, `19-matriz-de-trazabilidad.md`), pero la universidad no ha confirmado los requisitos ni aprobado sus cambios: horarios simulados, días y coordenadas supuestos (`docs/arquitectura/PLAN.md`) |
 | 2 | PP, planificación del proyecto | Cumple | `docs/arquitectura/PLAN.md` por fases |
 | 2 | PMC, seguimiento y control | Cumple | Bitácora con estado y pendientes |
 | 2 | MA, medición y análisis | Cumple | `qa/metricas.py` y cuadro de mando |
@@ -110,7 +110,7 @@ Autoevaluación contra las 22 áreas de proceso. **No es una evaluación SCAMPI.
 | 5 | OID, innovación y despliegue | No cumple | |
 | 5 | CAR, análisis causal y resolución | Parcial | Pareto e Ishikawa de esta carpeta |
 
-**Nivel resultante: 2 en consolidación.** De las seis áreas del nivel 2 que aplican, cuatro se cumplen (PP, PMC, MA, CM) y dos son parciales (REQM y PPQA). Para cerrar el nivel 2 hacen falta una matriz que una cada requisito con sus pruebas y una evaluación de calidad hecha por una persona distinta de quien desarrolla. El nivel 3 y superiores no se alcanzan: no hay proceso estándar de calidad ni gestión cuantitativa.
+**Nivel resultante: 2 en consolidación.** De las seis áreas del nivel 2 que aplican, cuatro se cumplen (PP, PMC, MA, CM) y dos son parciales (REQM y PPQA). Para cerrar el nivel 2 hacen falta que la universidad confirme los requisitos y apruebe cada cambio, y una evaluación de calidad hecha por una persona distinta de quien desarrolla. El nivel 3 y superiores no se alcanzan: no hay proceso estándar de calidad ni gestión cuantitativa.
 
 ## 4. ISO/IEC/IEEE 29119-3: documentación de pruebas
 
@@ -132,5 +132,5 @@ Autoevaluación contra las 22 áreas de proceso. **No es una evaluación SCAMPI.
 2. Medir uso de CPU y memoria, y repetir la carga con varios procesos (Eficiencia).
 3. Probar un celular y un Traccar reales y hacer pruebas de usabilidad con pasajeros (Validación, Usabilidad, Compatibilidad).
 4. Sumar pylint-odoo y SonarQube al flake8 que ya corre en el CI (Analizabilidad).
-5. Escribir una matriz requisito-prueba y nombrar a una persona de QA independiente (REQM y PPQA de CMMI).
+5. Pedir a la universidad que confirme los requisitos y apruebe cada cambio, y nombrar a una persona de QA independiente (REQM y PPQA de CMMI).
 6. Plan de mitigación de riesgos (RSKM) y versionado semántico con notas de versión (Mantenimiento).
