@@ -119,7 +119,7 @@ lo que se prioriza es probar contra la plataforma de verdad temprano.
 |---|---|---|
 | Ataques por RPC que funcionan con la sesión de un chofer | 6 de 6 | **0 de 6** |
 | Pruebas de acceso por RPC que fallan | 8 de 13 | **0 de 13** |
-| Choferes de demostración con su usuario como contraseña | 4 de 4 | **0** al volver a correr el script |
+| Choferes de demostración con su usuario como contraseña | 4 de 4 | **0** al volver a correr el script; en el homelab, **2 de 2** activos el 30-nov porque no se volvió a correr (DEF-092 reabierto) |
 
 ## 5. Lo que cambió en el proceso
 

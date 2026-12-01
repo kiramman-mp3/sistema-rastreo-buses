@@ -53,7 +53,7 @@ Fuente: `docs/calidad/02-estandares-y-reglas.md` §1.1 (reglas R17 a R24) y las 
 | ¿Qué porcentaje de recorridos se ha cumplido correctamente? | Cumplimiento de ruta (T1) | Recorridos que llegaron a todas las paradas entre los cerrados |
 | ¿Cuáles son las incidencias más frecuentes? | Pestaña Incidencias del tablero (Pareto) y el reporte en PDF | Pocos tipos explican la mayoría; en los datos de prueba, sin señal y llegada tarde |
 | ¿Qué tan confiable es el sistema implementado? | Pestaña Calidad del sistema: S1 a S4 y `docs/calidad/17-rendimiento-por-volumen.md` | Integridad de posiciones, exactitud de la sincronización, tiempo de respuesta (p95 menor que 2 s hasta 1 000 000 de posiciones) y detección correcta (12 de 12) |
-| ¿Qué mejoras se realizaron para incrementar la calidad? | `docs/calidad/18-mejora-continua-pdca.md` y `16-sonarqube.md` | 16 bugs y 12 vulnerabilidades de SonarQube a 0; 93 defectos registrados y 92 cerrados con su prueba (el abierto, DEF-079, es un aviso de Android 17); 639 + 197 pruebas |
+| ¿Qué mejoras se realizaron para incrementar la calidad? | `docs/calidad/18-mejora-continua-pdca.md` y `16-sonarqube.md` | 16 bugs y 12 vulnerabilidades de SonarQube a 0; 93 defectos registrados y 91 cerrados con su prueba (abiertos: DEF-079, un aviso de Android 17, y DEF-092, contraseñas de demostración pendientes en el homelab); 639 + 197 pruebas |
 
 ## A.5. Calidad, diseño y mejoras (≈ 4 min)
 
@@ -229,7 +229,7 @@ Cifras de la corrida del 23-nov-2026 (`qa/ejecutar_todo.py`). La evaluación del
 | DEF-008 a DEF-010 | Evaluación del 28-oct: posiciones imposibles y HTTP 500 en el webhook | Cerrados |
 | DEF-011 a DEF-026 | Primera auditoría (2-nov): credencial QR, choferes con acceso al panel, GPS de un bus sin turno | Cerrados |
 | DEF-051 a DEF-062 | Segunda auditoría (17-nov): XSS en el portal, colas de la tableta, permisos de choferes | Cerrados |
-| DEF-091 y DEF-092 | Revisión de seguridad (23-nov): un chofer podía llamar por RPC al cliente de Traccar y a los indicadores; los choferes de demostración tenían su usuario como contraseña | Cerrados (13 pruebas nuevas; 8 fallaban antes) |
+| DEF-091 y DEF-092 | Revisión de seguridad (23-nov): un chofer podía llamar por RPC al cliente de Traccar y a los indicadores; los choferes de demostración tenían su usuario como contraseña | DEF-091 cerrado (13 pruebas nuevas; 8 fallaban antes). DEF-092 reabierto el 30-nov: el script está corregido, pero en el homelab `chofer3` y `chofer4` seguían con la contraseña débil |
 | DEF-079 | Aviso de Android 17 en `expo-task-manager` | **Abierto** (no afecta el envío del GPS) |
 
 - **Causa raíz que se repite:** reglas que se cumplían sólo en un lado: el botón oculto en la vista pero el método abierto. La primera auditoría lo encontró en la credencial QR y la revisión del 23-nov en los métodos que Odoo deja llamar por RPC. Ahora cada regla se comprueba en el servidor y tiene una prueba que llama como un chofer.
