@@ -376,7 +376,7 @@ El estado detallado está en `docs/arquitectura/ROADMAP.md`.
 
 | Nombre | Commits |
 |---|---|
-| Johan Rodríguez | 538 |
+| Johan Rodríguez | 549 |
 | JoseM151 | 441 |
 
 ---
