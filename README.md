@@ -329,7 +329,7 @@ Las migraciones están en `addons/bus_tracking/migrations/<versión>/`. La versi
 
 ### Calidad
 
-Política, casos de prueba, resultados, registro de defectos, Pareto, Ishikawa y cumplimiento ISO están en `docs/calidad/` (índice en `docs/calidad/README.md`). Última corrida (23-nov, `qa/ejecutar_todo.py`): 639 pruebas de Odoo y 197 de Jest en verde; 93 defectos registrados y 91 cerrados (abiertos: DEF-079, un aviso de Android 17, y DEF-092, reabierto el 30-nov porque dos choferes de demostración del homelab seguían con su usuario como contraseña). Las cifras de cada documento salen de `docs/calidad/evidencias/`. El CI (`.github/workflows/ci.yml`) corre la tableta, gitleaks, el linter y traducciones del módulo y la suite de Odoo contra Postgres.
+Política, casos de prueba, resultados, registro de defectos, Pareto, Ishikawa y cumplimiento ISO están en `docs/calidad/` (índice en `docs/calidad/README.md`). Última corrida (23-nov, `qa/ejecutar_todo.py`): 639 pruebas de Odoo y 197 de Jest en verde; 96 defectos registrados y 94 cerrados (abiertos: DEF-079, un aviso de Android 17, y DEF-092, reabierto el 30-nov porque dos choferes de demostración del homelab seguían con su usuario como contraseña). Las cifras de cada documento salen de `docs/calidad/evidencias/`. El CI (`.github/workflows/ci.yml`) corre la tableta, gitleaks, el linter y traducciones del módulo y la suite de Odoo contra Postgres.
 
 ### Lo que queda por confirmar
 

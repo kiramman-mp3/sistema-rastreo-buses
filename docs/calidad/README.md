@@ -12,7 +12,7 @@ Regla del proyecto: **cada vez que se pruebe, se mida o se corrija algo relacion
 | [02-estandares-y-reglas.md](02-estandares-y-reglas.md) | Reglas de negocio R1 a R16, semántica de las respuestas HTTP, convenciones y análisis estático |
 | [03-plan-y-casos-de-prueba.md](03-plan-y-casos-de-prueba.md) | Estrategia, criterios de aceptación y todos los casos de prueba *(generado)* |
 | [04-resultados-y-metricas.md](04-resultados-y-metricas.md) | Cuadro de mando, tiempos, cobertura y estado de los datos *(generado)* |
-| [05-registro-de-defectos.md](05-registro-de-defectos.md) | Defectos DEF-001 a DEF-093 con causa raíz y estado *(generado)* |
+| [05-registro-de-defectos.md](05-registro-de-defectos.md) | Defectos DEF-001 a DEF-096 con causa raíz y estado *(generado)* |
 | [06-lluvia-de-ideas.md](06-lluvia-de-ideas.md) | 94 ideas del proyecto, categorizadas, con su estado |
 | [07-pareto.md](07-pareto.md) | Tres diagramas de Pareto: fallos de la evaluación, defectos y problemas de la construcción *(generado)* |
 | [08-ishikawa.md](08-ishikawa.md) | Dos diagramas de Ishikawa con los cinco porqués |
@@ -35,7 +35,7 @@ Otros contenidos de la carpeta:
 
 Los documentos marcados *(generado)* los escribe `qa/generar_docs.py` desde las evidencias: **no se editan a mano**, se vuelve a ejecutar el script.
 
-## Estado resumido (a 23-nov-2026, corrida completa de `qa/ejecutar_todo.py`)
+## Estado resumido (a 23-nov-2026, corrida completa de `qa/ejecutar_todo.py`; defectos al 30-nov)
 
 | Medida | Resultado |
 |---|---|
@@ -44,7 +44,7 @@ Los documentos marcados *(generado)* los escribe `qa/generar_docs.py` desde las 
 | Suite en vivo | 47 de 47 |
 | Auditoría aleatoria | 1000 peticiones, sin respuestas 5xx |
 | Cobertura de código | Python 94,3 % (sentencias y ramas; 96,0 % de líneas); tableta 89,2 % de sentencias; 78,4 % de todo el código según SonarQube (análisis del 5-nov) |
-| Defectos | 93 registrados, 92 cerrados, 1 abierto (DEF-079, error de Android 17 en `expo-task-manager`) |
+| Defectos | 96 registrados, 94 cerrados, 2 abiertos (DEF-079, error de Android 17 en `expo-task-manager`; DEF-092, reabierto el 30-nov: dos choferes de demostración con contraseña débil en el homelab) |
 | Decisión | No apto para producción general: falta la fase 46 de [`PLAN-AUDITORIA-2.md`](../arquitectura/PLAN-AUDITORIA-2.md) (jornada real con tabletas). La demostración está desplegada en el homelab |
 
 El estado del 28-oct (150 pruebas, 3 defectos abiertos) se conserva en `Informe_calidad_rastreo_buses.pdf`.

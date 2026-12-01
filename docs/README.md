@@ -46,7 +46,7 @@ docs/
 │   ├── 02-estandares-y-reglas.md  # Estándares de codificación, convenciones y buenas prácticas
 │   ├── 03-plan-y-casos-de-prueba.md # Plan maestro de pruebas y matriz de casos de verificación
 │   ├── 04-resultados-y-metricas.md # Resultados de ejecución, cobertura y métricas de complejidad
-│   ├── 05-registro-de-defectos.md # Defectos DEF-001 a DEF-093 con causa raíz y estado (2 abiertos)
+│   ├── 05-registro-de-defectos.md # Defectos DEF-001 a DEF-096 con causa raíz y estado (2 abiertos)
 │   ├── 06-lluvia-de-ideas.md      # Lluvia de ideas estructurada y matriz de priorización
 │   ├── 07-pareto.md               # Diagramas y análisis de Pareto (80/20) para defectos y fallos
 │   ├── 08-ishikawa.md             # Diagramas de causa y efecto (espina de pescado)
