@@ -1637,3 +1637,24 @@ Resolución de incidencias reportadas en campo donde los teléfonos conectados n
 - DEF-092 sigue abierto en el servidor (decisión del usuario).
 - Notion queda para más adelante (decisión del usuario).
 - `revisar_docs.py` no corre en el CI todavía.
+
+## 2026-11-30: informe del proyecto final al día y razón de REQM en CMMI
+
+### Qué se hizo
+
+- Pedido del usuario: revisar si el informe del proyecto final estaba al día. Hay dos: el de entrega (`Informe_Proyecto_Final_GC.docx`, 26 páginas, fuera del repositorio, del 23-nov) y `docs/calidad/Informe_final_proyecto_rastreo_buses.pdf`.
+- El PDF del repositorio nombraba a 2 de los 4 autores y daba el 5-nov como fecha de las evidencias; ahora nombra a los cuatro (López Guerrero, Manzano Bahamonde, Rodríguez Núñez y Vayas Trujillo) y la fecha es el 23-nov, la de la última corrida completa (`qa/generar_informe_final.py`).
+- El informe de entrega no se tocó: se hizo una versión 2 aparte, con 96 defectos y 94 cerrados, DEF-092 reabierto, DEF-094 a DEF-096, el Pareto y la figura de defectos por día redibujados, seis ciclos PDCA, el respaldo automático, 992 commits y el índice regenerado con Word.
+- CMMI: REQM figuraba como parcial "sin matriz requisito-prueba", pero esa matriz existe desde el 4-nov (`REQUISITOS.md` y `19-matriz-de-trazabilidad.md`). Sigue parcial, con la razón real: la universidad no ha confirmado los requisitos ni aprobado sus cambios (horarios simulados, días y coordenadas supuestos). El nivel no cambia: 2 en consolidación, 4 de 6 áreas. Se corrigió en `09-cumplimiento-iso.md`, en el guion de defensa y en el informe v2.
+
+### Qué se verificó
+
+| Prueba | Resultado |
+|---|---|
+| Texto del PDF v2 | Ninguna cifra vieja (93 defectos, 98,9 %, cinco ciclos, 964 commits) |
+| Validación del `.docx` v2 | Esquema correcto; 26 páginas, revisadas como imagen |
+| `python -X utf8 qa/revisar_docs.py` | 0 problemas |
+
+### Pendiente o sin confirmar
+
+- `09-cumplimiento-iso.md` sigue con las cifras del 28-oct en ISO 25010 (544 pruebas en vez de 639) y algunas acciones de mejora ya hechas (SonarQube).

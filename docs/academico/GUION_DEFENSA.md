@@ -292,7 +292,7 @@ Porque trae usuarios, permisos, panel, tareas programadas y traducciones. Eso de
 Es el porcentaje de sentencias y ramas del código que ejecutan las pruebas, medido con coverage.py. No garantiza que no haya errores, y lo demuestra DEF-008 a DEF-010: estaban en código cubierto, porque faltaban datos inválidos en las pruebas. Por eso añadimos la auditoría aleatoria.
 
 **9. ¿El CMMI nivel 2 está certificado?**
-No. Es una autoevaluación contra las 22 áreas de proceso, no una evaluación SCAMPI. Dijimos "nivel 2 en consolidación": 4 de 6 áreas se cumplen y 2 son parciales.
+No. Es una autoevaluación contra las 22 áreas de proceso, no una evaluación SCAMPI. Dijimos "nivel 2 en consolidación": 4 de 6 áreas se cumplen y 2 son parciales. Requisitos (REQM) es parcial porque la universidad todavía no confirma los requisitos ni aprueba sus cambios (los horarios son simulados); aseguramiento de la calidad (PPQA), porque no hay un QA independiente del desarrollo.
 
 **10. ¿Qué hizo Claude Code y qué hicieron ustedes?**
 Claude Code ayudó a escribir y probar el código y la documentación; las decisiones del alcance, las del cliente y la aprobación son humanas. Está dicho en el RACI: no aprueba despliegues ni sustituye a un QA independiente. *(Ajusten esta respuesta a cómo lo quieran presentar.)*
