@@ -33,6 +33,7 @@ Entorno automatizado para pruebas unitarias, de integración, auditoría estáti
 | [`rendimiento_volumen.sql`](rendimiento_volumen.sql) | Carga los datos de volumen para el script anterior. **Vacía** las posiciones, recorridos y alertas: solo en una base desechable. | — |
 | [`mock_driver_api.py`](mock_driver_api.py) | Servidor mock de Odoo para pruebas de interfaz de la app del chofer. | Emula endpoints `/driver/*`. |
 | [`traducciones.py`](traducciones.py) | Verifica que no existan cadenas sin traducir en el archivo `i18n/es.po`. | Validación de internacionalización. |
+| [`revisar_docs.py`](revisar_docs.py) | Revisa que la documentación siga al repositorio: enlaces a archivos que no existen y scripts o documentos que faltan en `scripts/README.md`, `qa/README.md`, `docs/README.md` y `docs/calidad/README.md`. | `python -X utf8 qa/revisar_docs.py` (0 problemas) |
 | [`xss_tooltips.js`](xss_tooltips.js) | Comprueba que el nombre de una parada con HTML se muestre como texto en el mapa público (DEF-051). Corre en el CI. | `node qa/xss_tooltips.js` |
 
 ---
