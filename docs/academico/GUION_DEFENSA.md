@@ -233,7 +233,7 @@ Cifras de la corrida del 23-nov-2026 (`qa/ejecutar_todo.py`). La evaluación del
 | DEF-079 | Aviso de Android 17 en `expo-task-manager` | **Abierto** (no afecta el envío del GPS) |
 
 - **Causa raíz que se repite:** reglas que se cumplían sólo en un lado: el botón oculto en la vista pero el método abierto. La primera auditoría lo encontró en la credencial QR y la revisión del 23-nov en los métodos que Odoo deja llamar por RPC. Ahora cada regla se comprueba en el servidor y tiene una prueba que llama como un chofer.
-- **Mejora continua:** cinco ciclos PDCA con antes y después (`18-mejora-continua-pdca.md`).
+- **Mejora continua:** seis ciclos PDCA con antes y después (`18-mejora-continua-pdca.md`).
 
 **Limitaciones que hay que decir en voz alta:**
 

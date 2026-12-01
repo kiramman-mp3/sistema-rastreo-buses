@@ -23,7 +23,7 @@ Regla del proyecto: **cada vez que se pruebe, se mida o se corrija algo relacion
 | [14-metricas-de-transporte.md](14-metricas-de-transporte.md) | Los 12 indicadores con fórmula, fuente, umbrales, SQL y resultado *(generado de `scripts/doc_metricas.py`)* |
 | [16-sonarqube.md](16-sonarqube.md) | SonarQube: antes y después, interpretación |
 | [17-rendimiento-por-volumen.md](17-rendimiento-por-volumen.md) | Tiempos de cada pantalla hasta 1 000 000 de posiciones |
-| [18-mejora-continua-pdca.md](18-mejora-continua-pdca.md) | Ishikawa, Pareto y cinco ciclos PDCA (la etapa del proyecto final y la revisión de seguridad del 23-nov) |
+| [18-mejora-continua-pdca.md](18-mejora-continua-pdca.md) | Ishikawa, Pareto y seis ciclos PDCA (la etapa del proyecto final, la revisión de seguridad del 23-nov y la del homelab del 30-nov) |
 | [19-matriz-de-trazabilidad.md](19-matriz-de-trazabilidad.md) | Actividades, entregables y criterios con su evidencia |
 
 Otros contenidos de la carpeta:
